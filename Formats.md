@@ -24,8 +24,8 @@ FlexTaxD currently supports the following input/output formats, see specificatio
 ```
 The genome annotation file will then contain the genome_id to taxonomy(node) name as annotation. The genome id has to match the names of the genomes in the genomes_path. In particular if with use of the create_kraken_database subscript. If the genome is already annotated, the annotation will be updated.
 ```
-GCF_00005111.1\tFrancisella tularensis tularensis
-GCF_00005211.1\tFrancisella tularensis tularensis
+GCF_00005111.1    \tFrancisella tularensis tularensis
+GCF_00005211.1    \tFrancisella tularensis tularensis
 ```
 
 ## QIIME
@@ -33,8 +33,8 @@ FlextaxD allows one additional level of annotation for QIIME formatted files usi
 If further specifications are required use some other custom format (Tab delimeted or NCBI).
 Observer that the genome is separated from the "tree" by tab
 ```
-GCF_00005111.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
-GCF_00005211.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
+GCF_00005111.1    \td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
+GCF_00005211.1    \td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
 ```
 
 ## NCBI
@@ -51,7 +51,7 @@ A;A2;A3
 # Genome annotation
 Each GCF or local genome filename annotated directly to their most specified taxonomy node separated by tab
 ```
-GCF_000001405.39\tHomo sapiens
-GCF_000002315.6\tGallus gallus
-Customgenomename.fasta\tA3
+GCF_000001405.39    \tHomo sapiens
+GCF_000002315.6     \tGallus gallus
+Customgenomename.fasta    \tA3
 ```
