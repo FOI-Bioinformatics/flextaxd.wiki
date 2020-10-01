@@ -28,7 +28,7 @@ GCF_00005211.1\tFrancisella tularensis tularensis
 #    Customize the NCBI taxonomy tree
 #####
 
-The most common database to start with is the NCBI taxonomy tree, however there are many known caveats to the NCBI tree in particular in the Bacterial kingdom, FlexTaxD allows modifications of the NCBI taxonomy by replacing nodes with (more) correct structures.
+The most known and documented database to use as a base is the NCBI taxonomy tree, however there are many known caveats to the NCBI tree in particular in the Bacterial kingdom, FlexTaxD allows modifications of the NCBI taxonomy by replacing nodes with (more) correct structures.
 
 Creating a custom taxonomy database using the NCBI taxonomy tree as a base, but replace Bacteria with GTDB annotations 
 ```
