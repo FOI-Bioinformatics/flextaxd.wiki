@@ -27,7 +27,23 @@ GCF_00005211.1\tFrancisella tularensis tularensis
 ```
 
 ## QIIME
+FlextaxD allows one additional level of annotation for QIIME formatted files using "x__"  x__subspecies for example se second row below
+If further specifications are required use some other custom format (Tab delimeted or NCBI).
 ```
 GCF_00005111.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
-GCF_00005211.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
+GCF_00005211.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
+```
+
+## NCBI
+See format specifications at NCBI https://www.ncbi.nlm.nih.gov/taxonomy
+
+## CanSNPer(1)
+
+
+
+# Genome annotation
+```
+GCF_000001405.39\tHomo sapiens
+GCF_000002315.6\tGallus gallus
+```
 ```
