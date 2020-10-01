@@ -50,7 +50,7 @@ flextaxd
     --dump                              ## Print out names.dmp and nodes.dmp from flextaxd database
 ```
 
-## Modify the NCBI database using a previously created flextaxd (example database from another source (CanSNPer.db))
+## Modify the NCBI database using a previously created flextaxd (example database from another source (GTDB.db))
 Replace the Francisella node in the NCBI database with the node structure from a CanSNP database containing the Francisella CanSNPer tree.
 
 
