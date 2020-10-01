@@ -12,7 +12,7 @@ The GTDB source file contains genome annotations, these will be imported automat
 `flextaxd --database bac120.db --taxonomy_file bac120_taxonomy.tsv --taxonomy_type QIIME`
 
 3. Dump the GTDB database to NCBI(kraken2 minimum formatted) names.dmp and nodes.dmp files
-`flextaxd --database bac120.db --dbprogram kraken2 -o taxonomy --dump`
+`flextaxd --database bac120.db --dbprogram kraken2 -o taxonomy --dump `
 
 ## Create FlexTaxD database from NCBI
 
@@ -25,4 +25,4 @@ OBS! A genomes_path is required to annotate the NCBI database, only genomes exis
 `flextaxd --database NCBI.db --taxonomy_file nodes.dmp --taxonomy_type NCBI --genomeid2taxid nucl_accession.gz` --genomes_path refseq
 
 4. Optional do not add --genomeid2taxid on database build and add custom genome annotation afterwards.
-`flextaxd --database NCBI.db --genomeid2taxid custom_annotation_file.txt
+`flextaxd --database NCBI.db --genomeid2taxid custom_annotation_file.txt`
