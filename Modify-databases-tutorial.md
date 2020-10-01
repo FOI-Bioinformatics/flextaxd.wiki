@@ -54,31 +54,15 @@ flextaxd
 Replace the Francisella node in the NCBI database with the node structure from a CanSNP database containing the Francisella CanSNPer tree.
 ```
 ## Step one: create your database containing required modifications
-flextaxd --taxonomy_file bac120_taxonomy_r95.tsv --taxonomy_type QIIME --database databases/bac120_taxonomy_r95.db
+`flextaxd --taxonomy_file bac120_taxonomy_r95.tsv --taxonomy_type QIIME --database databases/bac120_taxonomy_r95.db`
+
+## Optional step: 
+If for example only complete genomes was used to build the NCBI database many nodes will be empty this function will remove all non annotated nodes in the database 
+`flextaxd --database NCBI_taxonomy.db --clean_database`
 
 ## Step two: create your custom taxonomy database from NCBI
-flextaxd --database NCBI_taxonomy.db --mod_database databases/bac120_taxonomy_r95.db --parent "Bacterial" --replace
+`flextaxd --database NCBI_taxonomy.db --mod_database databases/bac120_taxonomy_r95.db --parent "Bacterial" --replace`
 
 ## Step three: dump your database
-flextaxd --dump
-```
-
-Creating a custom taxonomy database using the NCBI taxonomy tree instead of FlexTaxD as base
-```
-Required files from NCBI (ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy):
-from taxdmp.zip
-    names.dmp
-    nodes.dmp
-nucl_gb.accession2taxid.gz (ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz)
-```
-### Create a custom taxonomy database from the NCBI taxonomy
-```
-flextaxd
-    --taxonomy_file taxonomy/nodes.dmp  ## Path to taxonomy nodes.dmp
-    --taxonomy_type NCBI                ## NCBI formatted input
-    --genomes_path refseq/bacteria/     ## path to ncbi-genome-download folder with bacteria (or other folder structures)
-    --genomeid2taxid taxonomy/nucl_gb.accession2taxid.gz ## accession numbers to taxid annotation
-    --database NCBI_taxonomy.db         ## Name of the database where all information will be kept (for future use or reuse of flextaxd)
-    -o NCBI_database                    ## Output folder
-    --dump                              ## Print out names.dmp and nodes.dmp from flextaxd database
+`flextaxd --dump`
 ```
