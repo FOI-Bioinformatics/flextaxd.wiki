@@ -14,6 +14,8 @@
 
 flextaxd-create --database MasterDatabase_v0.3.2.db -o taxonomy_v0.3.2 --genomes_path source/refseq/ --create_db --dbprogram kraken2 --db_name MasterDatabase_v0.3.2_krakendb --log logs/ --verbose --processes 60 --kraken_processes 60 --skip_download
 
+# Create databases for downstream classifiers
+
 ## Build kraken2 database from GTDB database
 `flextaxd --daabase bac120.db -o taxonomy --genomes_path refseq --dbprogram kraken2 --create_db --db_name bac120_krakendb --processes 20 --skip_download`
 
