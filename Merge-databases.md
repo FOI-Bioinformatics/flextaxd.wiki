@@ -1,6 +1,6 @@
 # Tutorial - how to merge databases
 
-This page does not handle the actual build of individual databases, see "build databases"
+This page does not handle the actual build of individual databases, see "Create FlexTaxD databases"
 
 ## Merge GTDB Archaea and Bacterial tree onto a base the NCBI taxonomy
 
