@@ -54,10 +54,10 @@ flextaxd
 Replace the Francisella node in the NCBI database with the node structure from a CanSNP database containing the Francisella CanSNPer tree.
 ```
 ## Step one: create your database containing required modifications
-flextaxd --taxonomy_file cansnper_tree.txt --taxonomy_type CanSNPer --genomeid2taxid cansnper_genometotaxid_annotation.txt --database canSNPer_database/CanSNPer.db
+flextaxd --taxonomy_file bac120_taxonomy_r95.tsv --taxonomy_type QIIME --database databases/bac120_taxonomy_r95.db
 
 ## Step two: create your custom taxonomy database from NCBI
-flextaxd --database NCBI_taxonomy.db --mod_database canSNPer_database/CanSNPer.db --parent "Francisella"
+flextaxd --database NCBI_taxonomy.db --mod_database databases/bac120_taxonomy_r95.db --parent "Bacterial" --replace
 
 ## Step three: dump your database
 flextaxd --dump
@@ -81,17 +81,4 @@ flextaxd
     --database NCBI_taxonomy.db         ## Name of the database where all information will be kept (for future use or reuse of flextaxd)
     -o NCBI_database                    ## Output folder
     --dump                              ## Print out names.dmp and nodes.dmp from flextaxd database
-```
-
-### Modify the NCBI database using a previously created flextaxd (example database from another source (CanSNPer.db))
-Replace the Francisella node in the NCBI database with the node structure from a CanSNP database containing the Francisella CanSNPer tree.
-```
-## Step one: create your database containing required modifications
-flextaxd --taxonomy_file cansnper_tree.txt --taxonomy_type CanSNPer --genomeid2taxid cansnper_genometotaxid_annotation.txt --database canSNPer_database/CanSNPer.db
-
-## Step two: create your custom taxonomy database from NCBI
-flextaxd --database NCBI_taxonomy.db --mod_database canSNPer_database/CanSNPer.db --parent "Francisella"
-
-## Step three: dump your database
-flextaxd --dump
 ```
