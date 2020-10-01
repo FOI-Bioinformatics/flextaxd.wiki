@@ -41,10 +41,12 @@ GCF_00005211.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francise
 See format specifications at NCBI https://www.ncbi.nlm.nih.gov/taxonomy
 
 ## CanSNPer(1)
-This format is similar to QIIME but only requires one line per new node, the tree can then be annotated with a Genome annotation file (see below) also handle tab separated trees (instead of ;)
+This format is similar to QIIME but only requires one line per new node, the tree can then be annotated with a Genome annotation file (see below) also handle tab separated trees (instead of ";" )
+```
 A
 A;A2
 A;A2;A3
+```
 
 # Genome annotation
 Each GCF or local genome filename annotated directly to their most specified taxonomy node separated by tab
