@@ -13,7 +13,7 @@ FlexTaxD currently supports the following input/output formats, see specificatio
 * NCBI formatted
 
 
-## Tab delimeted 
+## Tab delimeted
 ```
 <header>parent                          \tchild                                     \tlevel\n
 <node>Francisella tularensis             \tFrancisella tularensis tularensis         \tsubspecies\n
@@ -24,4 +24,10 @@ The genome annotation file will then contain the genome_id to taxonomy(node) nam
 ```
 GCF_00005111.1\tFrancisella tularensis tularensis
 GCF_00005211.1\tFrancisella tularensis tularensis
+```
+
+## QIIME
+```
+GCF_00005111.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
+GCF_00005211.1\td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis
 ```
