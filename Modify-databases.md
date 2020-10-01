@@ -1,4 +1,4 @@
-#Modify FlexTaxD databases
+# Modify FlexTaxD databases
 
 There are two ways of modifying the database, either directly using a file with new annotations or using a previously or separately built FlexTaxD database, the only thing required is a matching "parent" in the existing database. From this parent nodes will be added or replaced. Replace will remove all underlying nodes and their annotation, for example when replacing Bacteria in NCBI with GTDB which doesn´t have a perfectly overlapping structure. If there are only additional nodes replace is not required.
 
