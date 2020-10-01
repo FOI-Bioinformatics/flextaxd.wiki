@@ -37,3 +37,31 @@ To build an entierly custom database, create a source file follow one of the inp
 To ensure your newly created database has the correct tree structure run 
 
 `flextaxd --database custom.db --validate`
+
+
+#####
+#    Customize the NCBI taxonomy tree
+#####
+
+The most common database to start with is the NCBI taxonomy tree, however there are many known caveats to the NCBI tree in particular in the Bacterial kingdom,
+FlexTaxD allows modifications of the NCBI taxonomy by replacing nodes with correct structures.
+
+Creating a custom taxonomy database using the NCBI taxonomy tree instead of FlexTaxD as base
+```
+Required files from NCBI (ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy):
+from taxdmp.zip
+    names.dmp
+    nodes.dmp
+nucl_gb.accession2taxid.gz (ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz)
+```
+### Create a custom taxonomy database from the NCBI taxonomy
+```
+flextaxd
+    --taxonomy_file taxonomy/nodes.dmp  ## Path to taxonomy nodes.dmp
+    --taxonomy_type NCBI                ## NCBI formatted input
+    --genomes_path refseq/bacteria/     ## path to ncbi-genome-download folder with bacteria (or other folder structures)
+    --genomeid2taxid taxonomy/nucl_gb.accession2taxid.gz ## accession numbers to taxid annotation
+    --database NCBI_taxonomy.db         ## Name of the database where all information will be kept (for future use or reuse of flextaxd)
+    -o NCBI_database                    ## Output folder
+    --dump                              ## Print out names.dmp and nodes.dmp from flextaxd database
+```
