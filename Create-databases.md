@@ -1,4 +1,4 @@
-# General usage
+# Create databases
 
 ## Build database from GTDB
 
