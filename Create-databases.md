@@ -1,4 +1,4 @@
-# Create databases
+# Create (FlexTaxD) databases
 
 ## Build database from GTDB
 
