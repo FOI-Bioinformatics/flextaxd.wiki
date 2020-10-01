@@ -28,6 +28,25 @@ OBS! A genomes_path is required to annotate the NCBI database, only genomes exis
 `flextaxd --database NCBI.db --genomeid2taxid custom_annotation_file.txt`
 
 
+```
+Required files from NCBI (ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy):
+from taxdmp.zip
+    names.dmp
+    nodes.dmp
+nucl_gb.accession2taxid.gz (ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz)
+```
+```
+flextaxd
+    --taxonomy_file taxonomy/nodes.dmp  ## Path to taxonomy nodes.dmp
+    --taxonomy_type NCBI                ## NCBI formatted input
+    --genomes_path refseq/bacteria/     ## path to ncbi-genome-download folder with bacteria (or other folder structures)
+    --genomeid2taxid taxonomy/nucl_gb.accession2taxid.gz ## accession numbers to taxid annotation
+    --database NCBI_taxonomy.db         ## Name of the database where all information will be kept (for future use or reuse of flextaxd)
+    -o NCBI_database                    ## Output folder
+    --dump                              ## Print out names.dmp and nodes.dmp from flextaxd database
+```
+
+
 ## Custom databases
 To build an entierly custom database, create a source file follow one of the input formats (se formats) and create a FlexTaxD database
 
@@ -64,4 +83,18 @@ flextaxd
     --database NCBI_taxonomy.db         ## Name of the database where all information will be kept (for future use or reuse of flextaxd)
     -o NCBI_database                    ## Output folder
     --dump                              ## Print out names.dmp and nodes.dmp from flextaxd database
+```
+
+
+### Modify the NCBI database using a previously created flextaxd (example database from another source (CanSNPer.db))
+Replace the Francisella node in the NCBI database with the node structure from a CanSNP database containing the Francisella CanSNPer tree.
+```
+## Step one: create your database containing required modifications
+flextaxd --taxonomy_file cansnper_tree.txt --taxonomy_type CanSNPer --genomeid2taxid cansnper_genometotaxid_annotation.txt --database canSNPer_database/CanSNPer.db
+
+## Step two: create your custom taxonomy database from NCBI
+flextaxd --database NCBI_taxonomy.db --mod_database canSNPer_database/CanSNPer.db --parent "Francisella"
+
+## Step three: dump your database
+flextaxd --dump
 ```
