@@ -5,7 +5,7 @@ FlexTaxD currently supports the following input/output formats, see specificatio
 ### Input
 * Tab delimeted 
 * NCBI
-* CanSNPer1
+* CanSNPer
 * QIIME (Genomeid - QIIME formatted annotation) see GTDB taxonomy format.
 
 * Genome2taxid annotation format
