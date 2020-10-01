@@ -1,5 +1,5 @@
 # Create (FlexTaxD) databases
-
+ 
 ## Build database from GTDB
 
 1. Download the latest genome-taxonomy from GTDB https://gtdb.ecogenomic.org/downloads
