@@ -10,4 +10,4 @@ If there are annotations in Archaea or Bacteria add --replace to make sure that 
 
 `flextaxd -db MergedDB.db --merge_database databases/GTDB_bacteria_r95.db --parent Bacteria --replace`
 
-## Your database should now consist of a database with NCBI nodes for all kingdoms but Archaea and Bacteria
+### Your database should now consist of a database with NCBI nodes for all kingdoms but Archaea and Bacteria
