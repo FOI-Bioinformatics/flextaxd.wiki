@@ -50,19 +50,19 @@ flextaxd
     --dump                              ## Print out names.dmp and nodes.dmp from flextaxd database
 ```
 
-### Modify the NCBI database using a previously created flextaxd (example database from another source (CanSNPer.db))
+## Modify the NCBI database using a previously created flextaxd (example database from another source (CanSNPer.db))
 Replace the Francisella node in the NCBI database with the node structure from a CanSNP database containing the Francisella CanSNPer tree.
-```
-## Step one: create your database containing required modifications
+
+
+### Step one: create your database containing required modifications
 `flextaxd --taxonomy_file bac120_taxonomy_r95.tsv --taxonomy_type QIIME --database databases/bac120_taxonomy_r95.db`
 
-## Optional step: 
+#### Optional step: 
 If for example only complete genomes was used to build the NCBI database many nodes will be empty this function will remove all non annotated nodes in the database 
 `flextaxd --database NCBI_taxonomy.db --clean_database`
 
-## Step two: create your custom taxonomy database from NCBI
+### Step two: create your custom taxonomy database from NCBI
 `flextaxd --database NCBI_taxonomy.db --mod_database databases/bac120_taxonomy_r95.db --parent "Bacterial" --replace`
 
-## Step three: dump your database
+### Step three: dump your database
 `flextaxd --dump`
-```
