@@ -27,6 +27,12 @@ OBS! A genomes_path is required to annotate the NCBI database, only genomes exis
 4. Optional do not add --genomeid2taxid on database build and add custom genome annotation afterwards.
 `flextaxd --database NCBI.db --genomeid2taxid custom_annotation_file.txt`
 
+
+## Custom databases
+To build an entierly custom database, create a source file follow one of the input formats (se formats) and create a FlexTaxD database
+
+`flextaxd --database custom.db --taxonomy_file custom.input.txt --taxonomy_type CanSNPer --genomeid2taxid annotation_file.txt`
+
 ## Validate database format (recommended for custom databases)
 To ensure your newly created database has the correct tree structure run 
 
