@@ -1,6 +1,9 @@
 # Create databases for downstream classifiers
 Information on how to create FlexTaxD databases can be found here [Create FlexTaxD databases](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Create-FlexTaxD-databases) or a tutorial on how to modify the NCBI database [Modify databases tutorial](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Modify-databases-tutorial)
 
+## Dependencies
+To build databases additional installation of requested program will be required (kraken2, krakenuniq, ganon etc). However this is not nessesary to use FlexTaxD as default
+
 ## Build kraken2 database from GTDB database
 
 ### 1. First make sure you have exported your FlexTaxD database in the correct format (kraken2)
