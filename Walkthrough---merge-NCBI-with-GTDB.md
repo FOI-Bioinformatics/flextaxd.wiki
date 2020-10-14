@@ -5,7 +5,7 @@ Create conda environment
 conda create -n flextaxd flextaxd 
 ```
 
-Conda environment for flextaxd-create
+Conda environmentw for **flextaxd-create**
 
 Additional requirements depending on task
 ```
