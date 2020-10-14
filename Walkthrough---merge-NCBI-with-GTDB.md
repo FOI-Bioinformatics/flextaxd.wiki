@@ -60,7 +60,7 @@ flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria -
 
 ## Add in specifications for species of interest
 ```
-flextaxd -db NCBI_GTDB_merge.db -md databases/francisella.db --parent Francisellceae --replace --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db NCBI_GTDB_FT_merge.db -md databases/francisella.db --parent Francisellceae --replace --verbose --logs NCBI_GTDB_merge_log
 ``` 
 
 ### Export taxonomy files for kraken2 database build
