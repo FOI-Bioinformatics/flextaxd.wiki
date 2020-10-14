@@ -34,6 +34,8 @@ wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.
 unzip taxdmp.zip
 ```
 
+# Create FlexTaxD database
+
 ## Create GTDB databases
 ```
 flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
@@ -67,7 +69,12 @@ GTDB contains many genomes that are not complete nor in the refseq database, the
 flextaxd-create -db NCBI_GTDB_FT_merge.db --genomes_path genomes/ --download -p 60 --verbose --log download_logs
 ```
 
+### Export taxonomy files for kraken2 database build
+```
+flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram kraken2 --dump
+```
+
 ### Finally create a kraken2 database using flextax-create
 ```
-flextaxd-create -db NCBI_GTDB_FT_merge.db --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb
+flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb
 ``` 
