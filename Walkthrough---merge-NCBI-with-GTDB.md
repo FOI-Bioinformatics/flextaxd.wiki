@@ -62,6 +62,13 @@ flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria -
 flextaxd -db NCBI_GTDB_merge.db -md databases/francisella.db --parent Francisellceae --replace --verbose --logs NCBI_GTDB_merge_log
 ``` 
 
+### Export taxonomy files for kraken2 database build
+```
+flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump
+```
+
+# Optional, build classification database with Kraken2/Ganon
+
 ## Create kraken2 database
 
 GTDB contains many genomes that are not complete nor in the refseq database, therefore there is an option to download annotated genomes with no reference in the given genome_path. Files will be downloaded to genome_path/downloads
@@ -74,7 +81,13 @@ flextaxd-create -db NCBI_GTDB_FT_merge.db --genomes_path genomes/ --download -p 
 flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram kraken2 --dump
 ```
 
-### Finally create a kraken2 database using flextax-create
+### Create a kraken2 database using flextax-create
 ```
-flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb
+flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram kraken2
 ``` 
+### Create a ganon database using flextax-create
+```
+flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram ganon --dump
+
+flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram ganon
+```
