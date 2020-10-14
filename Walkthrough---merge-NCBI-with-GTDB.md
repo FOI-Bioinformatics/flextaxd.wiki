@@ -3,16 +3,16 @@
 * Download complete genomes from NCBI refseq/genbank
 
 ```
-ncbi-genome-download -p 20 -r 50 -l complete -F fasta -s refseq archaea -H
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H
-ncbi-genome-download -p 20 -r 50 -l complete -F fasta -s refseq fungi -H
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq fungi -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq invertebrate -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq plant -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq protozoa -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_mammalian -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_other -H
-ncbi-genome-download -p 20 -r 50 -l complete -F fasta -s refseq viral -H
-#ncbi-genome-download -p 20 -r 50 -l complete -F fasta -s refseq metagenomes -H  (unsupported in refseq, not included in example)
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq metagenomes -H  (unsupported in refseq, not included in example)
 ```
 
 * From ftp://ftp.ncbi.nih.gov/pub/taxonomy
