@@ -1,4 +1,4 @@
-# Download necessary files
+## Download necessary files
 
 * Download complete genomes from NCBI refseq/genbank
 
