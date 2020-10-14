@@ -1,4 +1,21 @@
-## Download necessary files
+# Environments
+
+Create conda environment
+```
+conda create -n flextaxd flextaxd 
+```
+
+Conda environment for flextaxd-create
+
+Additional requirements depending on task
+```
+#Download
+conda install ncbi-genome-downloads
+# Build kraken2* database
+conda install kraken2 [*kraken, centrifuge, ganon]
+```
+
+## 1 Download necessary files
 
 * Download complete genomes from NCBI refseq/genbank
 
@@ -34,59 +51,60 @@ wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.
 unzip taxdmp.zip
 ```
 
-# Create FlexTaxD database
+# 2 Create FlexTaxD database
 
-## Create GTDB databases
+## 2.1 Create GTDB databases
 ```
 flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
 flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
 ```
 
-## Create the NCBI database with downloaded genomes
+## 2.2 Create the NCBI database with downloaded genomes
 ```
 ## As the nucl_gb accession file only contain chr/cont/scaffold - id to taxid, the script must match annotations to a local file (hence the nessesity to download genomes first)
 flextaxd -db databases/NCBI_taxonomy_20201014.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --log NCBI_GTDB_merge_log --genomes_path ncbi/2020-10-13/complete-chromosome/refseq/
 
-## This step is recommended because GTDB has renamed and moved nodes which may otherwise result in either nodes with no connections or duplicated parents
+## 2.3 This step is recommended because GTDB has renamed and moved nodes which may otherwise result in either nodes with no connections or duplicated parents
 flextaxd -db testdb.db --clean_database --verbose --log NCBI_GTDB_merge_log
 ```
 
-## Replace Bacteria and Archaea nodes with GTDB databases
+## 3 Replace Bacteria and Archaea nodes with GTDB databases
 ```
 ## Observe that --replace is nessesary in all cases where downstream nodes doesn´t match up perfectly!
 flextaxd -db NCBI_GTDB_merge.db -md databases/ar122_gtdb.db --parent Archaea --replace --verbose --logs NCBI_GTDB_merge_log
 flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria --replace --verbose --logs NCBI_GTDB_merge_log
 ```
 
-## Add in specifications for species of interest
+## 3.1 Add in specifications for species of interest
 ```
 flextaxd -db NCBI_GTDB_FT_merge.db -md databases/francisella.db --parent Francisellceae --replace --verbose --logs NCBI_GTDB_merge_log
 ``` 
 
-### Export taxonomy files for kraken2 database build
+### 4. Export taxonomy files for kraken2 database build
 ```
 flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump
 ```
 
 # Optional, build classification database with Kraken2/Ganon
 
-### Create kraken2 database
+### 4.1 Create kraken2 database
 
+### 4.2 Download GTDB genomes not in genome_path
 GTDB contains many genomes that are not complete nor in the refseq database, therefore there is an option to download annotated genomes with no reference in the given genome_path. Files will be downloaded to genome_path/downloads
 ```
-flextaxd-create -db NCBI_GTDB_FT_merge.db --genomes_path genomes/ --download -p 60 --verbose --log download_logs
+flextaxd-create -db NCBI_GTDB_FT_merge.db --genomes_path genomes/ --download -p 50 --verbose --log download_logs
 ```
 
-### Export taxonomy files for kraken2 database build
+### 4.3 Export taxonomy files for kraken2 database build
 ```
 flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram kraken2 --dump
 ```
 
-### Create a kraken2 database using flextax-create
+### 4.4 Create a kraken2 database using flextax-create
 ```
 flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram kraken2
 ``` 
-### Create a ganon database using flextax-create
+### 5. Create a ganon database using flextax-create
 ```
 flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram ganon --dump
 
