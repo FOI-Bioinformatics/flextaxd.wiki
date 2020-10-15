@@ -1,4 +1,4 @@
-# Export optionsin FlexTaxD
+# Export options in FlexTaxD
 
 FlexTaxD was implemented mainly to allow merge of different databases formats, but also to minimize replication and therefore disk use. A number of different export formats are available.
 
