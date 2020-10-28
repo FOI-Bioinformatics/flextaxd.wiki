@@ -65,7 +65,9 @@ flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIM
 flextaxd -db databases/NCBI_taxonomy_20201014.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --log NCBI_GTDB_merge_log --genomes_path ncbi/2020-10-13/complete-chromosome/refseq/
 
 ## 2.3 This step is recommended because GTDB has renamed and moved nodes which may otherwise result in either nodes with no connections or duplicated parents
-flextaxd -db testdb.db --clean_database --verbose --log NCBI_GTDB_merge_log
+flextaxd -db testdb.db --clean_database --verbose --log NCBI_GTDB_merge_log 
+
+If database is emtpy add "--dbprogram NCBI" to keep top level nodes to be able to merge for example Archaea and or Virus at a later stage without having to add the node.
 ```
 
 ## 3 Replace Bacteria and Archaea nodes with GTDB databases
