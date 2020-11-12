@@ -1,4 +1,4 @@
-usage: flextaxd [-h] [-db] [-o] [--dump] [--dump_mini] [--force] [--validate]
+```usage: flextaxd [-h] [-db] [-o] [--dump] [--dump_mini] [--force] [--validate]
                 [-tf] [-tt] [--taxid_base] [-mf] [-md] [-gt] [-gp] [-p]
                 [--replace] [--clean_database] [--dbprogram] [--dump_prefix]
                 [--dump_sep] [--dump_descriptions] [--visualise_node]
@@ -76,4 +76,4 @@ Logging and debug options:
   --verbose             Verbose output
   --debug               Debug output
   --supress             Supress warnings
-  --quiet               Dont show logging messages in terminal!
+  --quiet               Dont show logging messages in terminal!```
