@@ -18,7 +18,7 @@ conda install kraken2 [*kraken, centrifuge, ganon]
 ## 1 Download a selection of files
 
 ### * OBS if RAM is limited on your server limit the number of input genomes 
-(The final kraken2 database will require near 500GB of memory)
+(The final kraken2 database of all ncbi complete and chromosome sequences plus all annotated GTDB genomes will require near 500GB of memory)
 
 
 * Download complete genomes from NCBI refseq/genbank
