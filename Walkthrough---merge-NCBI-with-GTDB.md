@@ -54,15 +54,13 @@ wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.
 unzip taxdmp.zip
 ```
 
-# 2 Create FlexTaxD database
+# 2 Create FlexTaxD databases 
+Using NCBI taxonomy as base start with creating the base taxonomy
+NCBI - All
+GTDB - Archaea
+GTDB - Bacteria
 
-## 2.1 Create GTDB databases
-```
-flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
-flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
-```
-
-## 2.2 Create the NCBI database with downloaded genomes
+## 2.1 Create the NCBI database with downloaded genomes
 * OBS if server memory is limited (less than 500+GB) download a subselection of genes or for example represenative genes/genomes from GTDB
 https://data.ace.uq.edu.au/public/gtdb/data/releases/release95/95.0/
 
@@ -71,14 +69,28 @@ A function to do this automatically is under implementation as of 2020-11-12
 ```
 ## As the nucl_gb accession file only contain chr/cont/scaffold - id to taxid, the script must match annotations to a local file (hence the nessesity to download genomes first)
 flextaxd -db databases/NCBI_taxonomy_20201014.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --log NCBI_GTDB_merge_log --genomes_path ncbi/2020-10-13/complete-chromosome/refseq/
+```
+
+## Recommended
+
+create a copy of the NCBI database for downstream work (as the database will be changed)
+``` cp NCBI_taxonomy_20201014.db NCBI_GTDB_merge.db
+```
+alternatively use mv if no backup is required
+
+## 2.2 Create GTDB flextaxd-databases - for later merging with the NCBI database.
+```
+flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
+flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
+```
 
 ## 2.3 This step is recommended because GTDB has renamed and moved nodes which may otherwise result in either nodes with no connections or duplicated parents
 flextaxd -db testdb.db --clean_database --verbose --log NCBI_GTDB_merge_log 
 
-If database is emtpy add "--dbprogram NCBI" to keep top level nodes to be able to merge for example Archaea and or Virus at a later stage without having to add the node.
-```
+If database has no annotations add "--dbprogram NCBI" to keep top level nodes to be able to merge for example Archaea and or Virus at a later stage without having to add the node.
 
-## 3 Replace Bacteria and Archaea nodes with GTDB databases
+
+## 3 Replace Bacteria and Archaea nodes with GTDB (flextaxd)-databases
 ```
 ## Observe that --replace is nessesary in all cases where downstream nodes doesn´t match up perfectly!
 flextaxd -db NCBI_GTDB_merge.db -md databases/ar122_gtdb.db --parent Archaea --replace --verbose --logs NCBI_GTDB_merge_log
