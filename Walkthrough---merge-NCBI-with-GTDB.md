@@ -74,7 +74,8 @@ flextaxd -db databases/NCBI_taxonomy_20201014.db -tf source/ncbi/nodes.dmp -tt N
 ## Recommended
 
 create a copy of the NCBI database for downstream work (as the database will be changed)
-``` cp NCBI_taxonomy_20201014.db NCBI_GTDB_merge.db
+``` 
+cp NCBI_taxonomy_20201014.db NCBI_GTDB_merge.db
 ```
 alternatively use mv if no backup is required
 
