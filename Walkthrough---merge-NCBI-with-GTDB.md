@@ -15,10 +15,13 @@ conda install ncbi-genome-downloads
 conda install kraken2 [*kraken, centrifuge, ganon]
 ```
 
-## 1 Download necessary files
+## 1 Download a selection of files
+
+### * OBS if RAM is limited on your server limit the number of input genomes 
+(The final kraken2 database will require near 500GB of memory)
+
 
 * Download complete genomes from NCBI refseq/genbank
-
 ```
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H
@@ -60,6 +63,11 @@ flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIM
 ```
 
 ## 2.2 Create the NCBI database with downloaded genomes
+* OBS if server memory is limited (less than 500+GB) download a subselection of genes or for example represenative genes/genomes from GTDB
+https://data.ace.uq.edu.au/public/gtdb/data/releases/release95/95.0/
+
+A function to do this automatically is under implementation as of 2020-11-12
+
 ```
 ## As the nucl_gb accession file only contain chr/cont/scaffold - id to taxid, the script must match annotations to a local file (hence the nessesity to download genomes first)
 flextaxd -db databases/NCBI_taxonomy_20201014.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --log NCBI_GTDB_merge_log --genomes_path ncbi/2020-10-13/complete-chromosome/refseq/
