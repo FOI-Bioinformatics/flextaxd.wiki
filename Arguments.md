@@ -1,10 +1,4 @@
-```usage: flextaxd [-h] [-db] [-o] [--dump] [--dump_mini] [--force] [--validate]
-                [-tf] [-tt] [--taxid_base] [-mf] [-md] [-gt] [-gp] [-p]
-                [--replace] [--clean_database] [--dbprogram] [--dump_prefix]
-                [--dump_sep] [--dump_descriptions] [--visualise_node]
-                [--vis_type] [--vis_depth] [--logs] [--verbose] [--debug]
-                [--supress] [--quiet]
-
+```
 optional arguments:
   -h, --help            show this help message and exit
 
