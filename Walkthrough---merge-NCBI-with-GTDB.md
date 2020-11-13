@@ -42,11 +42,13 @@ ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral
 * * GTDB ar122_taxonomy
 
 ```
-source/ncbi
+mkdir source/ncbi
+cd source/ncbi
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdmp.zip
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz
 
-source/gtdb
+mkdir source/gtdb
+cd source/gtdb
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/bac120_taxonomy.tsv
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.tsv
 
