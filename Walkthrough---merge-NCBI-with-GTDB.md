@@ -109,9 +109,9 @@ flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria -
 flextaxd -db NCBI_GTDB_FT_merge.db -md databases/francisella.db --parent Francisellceae --replace --verbose --logs NCBI_GTDB_merge_log
 ``` 
 
-### 4. Export taxonomy files for kraken2 database build
+### 4. Export taxonomy to NCBI format
 ```
-flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump
+flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump --dbprogram NCBI
 ```
 
 # Optional, build classification database with Kraken2/Ganon
