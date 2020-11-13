@@ -1,7 +1,7 @@
 # Environments
 
 Create conda environment
-(For user new to conda please see the [conda guide](https://bioconda.github.io/user/install.html)
+(For user new to conda please see the [conda guide](https://bioconda.github.io/user/install.html) )
 ```
 conda create -n flextaxd flextaxd 
 ```
