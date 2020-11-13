@@ -130,11 +130,11 @@ flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram kraken2 --dump
 
 ### 4.4 Create a kraken2 database using flextax-create
 ```
-flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram kraken2
+flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create_db --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram kraken2
 ``` 
 ### 5. Create a ganon database using flextax-create
 ```
 flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram ganon --dump
 
-flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram ganon
+flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create_db --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram ganon
 ```
