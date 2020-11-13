@@ -104,7 +104,7 @@ flextaxd -db NCBI_GTDB_merge.db -md databases/ar122_gtdb.db --parent Archaea --r
 flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria --replace --verbose --logs NCBI_GTDB_merge_log
 ```
 
-## 3.1 Add in specifications for species of interest
+## *Optional step - 3.1 Add in specifications for species of interest
 ```
 flextaxd -db NCBI_GTDB_FT_merge.db -md databases/francisella.db --parent Francisellceae --replace --verbose --logs NCBI_GTDB_merge_log
 ``` 
