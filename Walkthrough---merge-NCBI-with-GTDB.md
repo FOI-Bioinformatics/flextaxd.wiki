@@ -65,10 +65,13 @@ GTDB - Bacteria
 * OBS if server memory is limited (less than 500+GB) download a subselection of genes or for example represenative genes/genomes from GTDB
 https://data.ace.uq.edu.au/public/gtdb/data/releases/release95/95.0/
 
-A function to do this automatically is under implementation as of 2020-11-12
+*A function to do this automatically is under implementation as of 2020-11-12
 
+As the nucl_gb accession file only contain chr/cont/scaffold - id to taxid, the script must match annotations to a local file (hence the nessesity to download genomes first)
 ```
-## As the nucl_gb accession file only contain chr/cont/scaffold - id to taxid, the script must match annotations to a local file (hence the nessesity to download genomes first)
+## Step back to your project folder
+cd ../../  
+## Run flextaxd using NCBI nodes.dmp and names.dmp as source for taxonomy
 flextaxd -db databases/NCBI_taxonomy_20201014.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --log NCBI_GTDB_merge_log --genomes_path ncbi/2020-10-13/complete-chromosome/refseq/
 ```
 
