@@ -6,9 +6,7 @@ Create conda environment
 conda create -n flextaxd flextaxd 
 ```
 
-Conda environments for **flextaxd-create**
-
-Additional requirements depending on task
+Additional requirements for **flextaxd-create** (depending on task)
 ```
 #Download
 conda install ncbi-genome-downloads
