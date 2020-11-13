@@ -117,7 +117,7 @@ flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump
 ### * OBS if RAM is limited on your server limit the number of input genomes 
 (The final kraken2 database of all ncbi complete and chromosome sequences plus all annotated GTDB genomes will require near 500GB of memory)
 
-### 4.2 Download GTDB genomes not in genome_path
+### 4.2 * Optional Download additional GTDB genomes not in genome_path
 GTDB contains many genomes that are not complete nor in the refseq database, therefore there is an option to download annotated genomes with no reference in the given genome_path. Files will be downloaded to genome_path/downloads
 ```
 flextaxd-create -db NCBI_GTDB_FT_merge.db --genomes_path genomes/ --download -p 50 --verbose --log download_logs
