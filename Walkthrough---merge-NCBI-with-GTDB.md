@@ -167,40 +167,65 @@ flextaxd -db databases/NCBI_GTDB_merge.db -md databases/francisella.db --parent 
 ```
 
 
-### 4. Export taxonomy to NCBI format
+# 4 - Export taxonomy to NCBI format
+​
+We have merged the taxonomies from NCBI and GTDB and now we want to export the final taxonomy to human-readable NCBI style taxonomy files. The output files will be placed in the directory 'taxonomy' as specified by `-o taxonomy`.
+​
 ```
-flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump
-```
-
-# Optional, build classification database with Kraken2/Ganon
-
-### 4.1 Create kraken2 database
-### * OBS if RAM is limited on your server limit the number of input genomes 
-(The final kraken2 database of all ncbi complete and chromosome sequences plus all annotated GTDB genomes will require near 500GB of memory)
-
-### 4.2 * Optional Download additional GTDB genomes not in genome_path
-GTDB contains many genomes that are not complete nor in the refseq database, therefore there is an option to download annotated genomes with no reference in the given genome_path. Files will be downloaded to genome_path/downloads
-```
-flextaxd-create -db NCBI_GTDB_FT_merge.db --genomes_path genomes/ --download -p 50 --verbose --log download_logs
+# Standing in your working directory
+flextaxd -db databases/NCBI_GTDB_merge.db -o taxonomy --dump
 ```
 
-### 4.3 Export taxonomy files for kraken2 database build
+# 5 - Build read classification databases with Kraken2/Ganon (**optional**)
+​
+In this final step of the walkthrough we exemplify how to initiate building of read classificiation databases using Kraken 2 and Ganon (with the merged taxonomy).
+​
+Again, **if RAM resources are limited**, consider using only a subset of the input genomes as suggested in 1.2. Using all NCBI complete and chromosome reference sequences will require around 500 GB of memory.
+
+## 5.1 Create a Kraken 2 database
+​
+### 5.1.1 - Download additional GTDB genomes not in genome_path (**optional**)
+​
+GTDB contains many genomes that are not complete nor in the refseq database, therefore there is an option to download annotated genomes with no reference in the given genome_path. In this example, files are downloaded using 50 threads to genomes_path/downloads, i.e. `data/downloads`.
+​
 ```
-flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram kraken2 --dump
+# Standing in working directory
+flextaxd-create -db databases/NCBI_GTDB_merge.db --genomes_path data/ --download -p 50 --verbose --logs download_logs
+```
+​
+### 5.1.2 - Export taxonomy files for Kraken 2 database build
+​
+Kraken 2 needs taxonomy files in order to build the database, here we export those to the directory 'taxonomy'.
+​
+```
+# Standing in working directory
+flextaxd -db databases/NCBI_GTDB_merge.db -o taxonomy --dbprogram kraken2 --dump
+
+
+### 5.1.3 - Create a kraken2 database using flextax-create
+
+Initiate building of a Kraken 2 database using the merged FlexTaxD taxonomy over 60 cores, and using the extra downloaded reference sequences from GTDB (see 5.1.1):
+
+```
+# Standing in working directory
+flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data/ -p 60 --verbose --logs build_kraken_logs --create_db --db_name NCBI_GTDB_merge_krakendb --dbprogram kraken2
 ```
 
-### 4.4 Create a kraken2 database using flextax-create
+## 5.2 Create a Ganon database
+​
+First, make sure we have the necessary taxonomy files for Ganon:
+​
 ```
-flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create_db --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram kraken2
-``` 
-### 5. Create a ganon database using flextax-create
+# Standing in working directory
+flextaxd -db databases/NCBI_GTDB_merge.db -o taxonomy --dbprogram ganon --dump
 ```
-flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram ganon --dump
-
-flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create_db --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram ganon
+​
+Then, initiate building of the Ganon database using the merged FlexTaxD taxonomy over 60 cores, and using the extra downloaded reference sequences from GTDB (see 5.1.1):
+​
 ```
-
-
+# Standing in working directory
+flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data/ -p 60 --verbose --logs build_ganon_logs --create_db --db_name NCBI_GTDB_merge_ganondb --dbprogram ganon
+```
 ​
 [GTDB]: https://gtdb.ecogenomic.org/
 [ncbi-genome-download]: https://github.com/kblin/ncbi-genome-download
