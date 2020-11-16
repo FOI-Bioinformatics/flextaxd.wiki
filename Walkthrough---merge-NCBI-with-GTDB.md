@@ -116,6 +116,7 @@ Create a NCBI-based FlexTaxD taxonomy database from names.dmp and nodes.dmp:
 # Standing in your working directory
 flextaxd -db databases/NCBI_GTDB_merge.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --logs NCBI_GTDB_merge_log --genomes_path data/refseq/
 ```
+
 **Optionally**, create a copy of the NCBI database for downstream work (as the database will be changed):
 
 ``` 
@@ -200,7 +201,7 @@ Kraken 2 needs taxonomy files in order to build the database, here we export tho
 ```
 # Standing in working directory
 flextaxd -db databases/NCBI_GTDB_merge.db -o taxonomy --dbprogram kraken2 --dump
-
+```
 
 ### 5.1.3 - Create a kraken2 database using flextax-create
 
