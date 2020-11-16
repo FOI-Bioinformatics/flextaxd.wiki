@@ -45,11 +45,11 @@ ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral
 ```
 
 * From ftp://ftp.ncbi.nih.gov/pub/taxonomy
-* * NCBI taxonomy names.dmp, nodes.dmp
-* * nucl_gb accession2taxid
+    * NCBI taxonomy names.dmp, nodes.dmp
+    * nucl_gb accession2taxid
 * From https://gtdb.ecogenomic.org/downloads
-* * GTDB bac120_taxonomy
-* * GTDB ar122_taxonomy
+    * GTDB bac120_taxonomy
+    * GTDB ar122_taxonomy
 
 ```
 mkdir source/ncbi
