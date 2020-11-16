@@ -159,7 +159,7 @@ flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria -
 
 Here we exemplify how to add a high-definition taxonomy for a node of interest. In this example, the branch rooted at the family Francisellaceae in the merged FlexTaxD database is exchanged with a FlexTaxD database containing only the updated Francisellceae taxonomy tree (francisella.db).
 
-For details about how to add custom annotations see [Modify databases tutorial]{https://github.com/FOI-Bioinformatics/flextaxd/wiki/Modify-databases-tutorial}
+For details about how to add custom annotations see [Modify databases tutorial](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Modify-databases-tutorial)
 
 ```
 # Standing in your working directory
