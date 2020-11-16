@@ -111,7 +111,7 @@ flextaxd -db NCBI_GTDB_FT_merge.db -md databases/francisella.db --parent Francis
 
 ### 4. Export taxonomy to NCBI format
 ```
-flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump --dbprogram NCBI
+flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dump
 ```
 
 # Optional, build classification database with Kraken2/Ganon
