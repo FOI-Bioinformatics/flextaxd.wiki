@@ -45,79 +45,127 @@ ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral
 ```
 
 * From ftp://ftp.ncbi.nih.gov/pub/taxonomy
-    * NCBI taxonomy names.dmp, nodes.dmp
+    * names.dmp, nodes.dmp
     * nucl_gb accession2taxid
 * From https://gtdb.ecogenomic.org/downloads
     * GTDB bac120_taxonomy
     * GTDB ar122_taxonomy
 
+Download the NCBI taxonomy:
 ```
-mkdir source/ncbi
+# Standing in your working directory
+mkdir -p source/ncbi
 cd source/ncbi
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdmp.zip
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz
 
+unzip taxdmp.zip
+# Go back to working directory
+cd ../../ 
+```
+
+Download the GTDBtaxonomy:
+```
 mkdir source/gtdb
 cd source/gtdb
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/bac120_taxonomy.tsv
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.tsv
-
-unzip taxdmp.zip
 ```
 
-# 2 Create FlexTaxD databases 
-Using NCBI taxonomy as base start with creating the base taxonomy
-NCBI - All
-GTDB - Archaea
-GTDB - Bacteria
+## 1.4 - Checkpoint
+​
+Great, you have now downloaded reference sequences from NCBI and taxonomies from both NCBI and GTDB. Your working directory should look something like this:
+```
+.
+├── data
+│   ├── human_readable
+│   │   └── [omitted for brevity]
+│   └── refseq
+│       └── [omitted for brevity]
+└── source
+    ├── gtdb
+    │   ├── ar122_taxonomy.tsv
+    │   └── bac120_taxonomy.tsv
+    └── ncbi
+        ├── citations.dmp
+        ├── delnodes.dmp
+        ├── division.dmp
+        ├── gc.prt
+        ├── gencode.dmp
+        ├── merged.dmp
+        ├── names.dmp
+        ├── nodes.dmp
+        ├── nucl_gb.accession2taxid.gz
+        ├── readme.txt
+        └── taxdmp.zip
+```
 
-## 2.1 Create the NCBI database with downloaded genomes
-* OBS if server memory is limited (less than 500+GB) download a subselection of genes or for example represenative genes/genomes from GTDB
-https://data.ace.uq.edu.au/public/gtdb/data/releases/release95/95.0/
+If everything is in order, great! You are now ready to move on to creating the FlexTaxD databases.
 
-*A function to do this automatically is under implementation as of 2020-11-12
+# 2 - Create FlexTaxD databases 
+
+Now we will merge the NCBI and GTDB taxonomies, with NCBI as the 'base' taxonomy. First, we create a FlexTaxD taxonomy database for each of the three downloaded taxonomies - the NCBI (1), and the GTDB Archaea (2) and Bacteria (3) taxonomies.
+
+## 2.1  FlexTaxD database (source: NCBI) 
 
 As the nucl_gb accession file only contain chr/cont/scaffold - id to taxid, the script must match annotations to a local file (hence the nessesity to download genomes first)
-```
-## Step back to your project folder
-cd ../../  
-## Run flextaxd using NCBI nodes.dmp and names.dmp as source for taxonomy
-flextaxd -db databases/NCBI_taxonomy_20201014.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --log NCBI_GTDB_merge_log --genomes_path ncbi/2020-10-13/complete-chromosome/refseq/
-```
 
-## Recommended
+Create a NCBI-based FlexTaxD taxonomy database from names.dmp and nodes.dmp:
+​
+```
+# Standing in your working directory
+flextaxd -db databases/NCBI_GTDB_merge.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --logs NCBI_GTDB_merge_log --genomes_path data/refseq/
+```
+**Optionally**, create a copy of the NCBI database for downstream work (as the database will be changed):
 
-create a copy of the NCBI database for downstream work (as the database will be changed)
 ``` 
-cp NCBI_taxonomy_20201014.db NCBI_GTDB_merge.db
-```
-alternatively use mv if no backup is required
-
-## 2.2 Create GTDB flextaxd-databases - for later merging with the NCBI database.
-```
-flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
-flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIME --verbose --log NCBI_GTDB_merge_log
+# Standing in your working directory
+cp databases/NCBI_GTDB_merge.db databases/NCBI_taxonomy.db
 ```
 
-## 2.3 This step is recommended because GTDB has renamed and moved nodes which may otherwise result in either nodes with no connections or duplicated parents
+## 2.2 - GTDB FlexTaxD databases
+​
+Create FlexTaxD databases based on the GTDB taxonomies for Archaea and Bacteria. These will later be merged with the NCBI database from the previous step.
+​
+```
+# Standing in your working directory
+flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy.tsv -tt QIIME --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIME --verbose --logs NCBI_GTDB_merge_log
+```
+
+## 2.3 - Clean the database
+This step is recommended because GTDB has renamed and moved nodes (with respect to NCBI) which may otherwise result in either nodes with no connections or duplicated parents.
+
+This function also remove any nodes in the database (and their paths) with no annotated genome.
+
 ```
 flextaxd -db NCBI_GTDB_merge.db --clean_database --verbose --log NCBI_GTDB_merge_log 
 ```
 
-If database has no annotations add "--taxonomy_type NCBI" to keep top level nodes to be able to merge for example Archaea and or Virus at a later stage without having to add the node.
+If no genomes were annotated in 2.1 add the parameter "--taxonomy_type NCBI". This will make sure to keep top level nodes (under root) so that a database with Archaea for example can be merged without the need to add an Archaea node under root (clean_database with no annotations will otherwise remove all nodes but root). 
 
+## 3 - Merge the NCBI and GTDB FlexTaxD taxonomy databases
 
-## 3 Replace Bacteria and Archaea nodes with GTDB (flextaxd)-databases
+We are now ready to replace the Bacteria and Archaea nodes in the base taxonomy (NCBI) with the GTDB taxonomies.
+
+(--replace will remove all data below given parent, but save any matching taxids of the source database)
 ```
 ## Observe that --replace is nessesary in all cases where downstream nodes doesn´t match up perfectly!
 flextaxd -db NCBI_GTDB_merge.db -md databases/ar122_gtdb.db --parent Archaea --replace --verbose --logs NCBI_GTDB_merge_log
 flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria --replace --verbose --logs NCBI_GTDB_merge_log
 ```
 
-## *Optional step - 3.1 Add in specifications for species of interest
+## 3.1 - Add in specifications for species of interest (**Optional**)
+
+Here we exemplify how to add a high-definition taxonomy for a node of interest. In this example, the branch rooted at the family Francisellaceae in the merged FlexTaxD database is exchanged with a FlexTaxD database containing only the updated Francisellceae taxonomy tree (francisella.db).
+
+For details about how to add custom annotations see [Modify databases tutorial]{https://github.com/FOI-Bioinformatics/flextaxd/wiki/Modify-databases-tutorial}
+
 ```
-flextaxd -db NCBI_GTDB_FT_merge.db -md databases/francisella.db --parent Francisellceae --replace --verbose --logs NCBI_GTDB_merge_log
-``` 
+# Standing in your working directory
+flextaxd -db databases/NCBI_GTDB_merge.db -md databases/francisella.db --parent Francisellaceae --replace --verbose --logs NCBI_GTDB_merge_log
+```
+
 
 ### 4. Export taxonomy to NCBI format
 ```
@@ -151,3 +199,10 @@ flextaxd -db NCBI_GTDB_FT_merge.db -o taxonomy --dbprogram ganon --dump
 
 flextaxd-create -db NCBI_GTDB_FT_merge.db -o taxonomy --genomes_path genomes/ -p 60 --verbose --log build_kraken_logs --create_db --db_name NCBI_GTDB_FT_merge_krakendb --dbprogram ganon
 ```
+
+
+​
+[GTDB]: https://gtdb.ecogenomic.org/
+[ncbi-genome-download]: https://github.com/kblin/ncbi-genome-download
+[Kraken 2]: https://github.com/DerrickWood/kraken2
+[conda guide]: https://bioconda.github.io/user/install.html
