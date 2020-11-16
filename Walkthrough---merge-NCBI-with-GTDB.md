@@ -229,6 +229,9 @@ flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data
 ```
 ​
 [GTDB](https://gtdb.ecogenomic.org/): https://gtdb.ecogenomic.org/
+
 [ncbi-genome-download](https://github.com/kblin/ncbi-genome-download): https://github.com/kblin/ncbi-genome-download
+
 [Kraken 2](https://github.com/DerrickWood/kraken2): https://github.com/DerrickWood/kraken2
+
 [conda guide](https://bioconda.github.io/user/install.html): https://bioconda.github.io/user/install.html
