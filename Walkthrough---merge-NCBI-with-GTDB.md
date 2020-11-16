@@ -1,26 +1,36 @@
-# Environments
+In this walkthrough we demonstrate how to exchange the Bacteria and Archaea branches of the NCBI taxonomy with the [GTDB] taxonomy. Additionally, we will use FlexTaxD to build a read classifier database based on this edited taxonomy.
 
-Create conda environment
-(For user new to conda please see the [conda guide](https://bioconda.github.io/user/install.html) )
+# 1 - Setup
+
+## 1.1 - Environments
+
+We will first setup a self-contained conda environment with flextaxd installed:
+
 ```
 conda create -n flextaxd flextaxd 
 ```
 
-Additional requirements for **flextaxd-create** (depending on task)
+(For user new to conda please see the [conda guide](https://bioconda.github.io/user/install.html) )
+
+For this walkthrough we will also install [ncbi-genome-download] and [Kraken 2] - the read classifier we will use in this example. Please note that you can also use for example KrakenUniq or Ganon.
+
+
 ```
-#Download
-conda install ncbi-genome-downloads
-# Build kraken2* database
-conda install kraken2 [*kraken, centrifuge, ganon]
+# Remember to activate the flextaxd environment
+conda activate flextaxd
+​
+# Install the tool for downloading reference sequences
+conda install ncbi-genome-download
+​
+# Install a read classifier (here, Kraken 2 is used)
+conda install kraken2
 ```
 
-## 1 Download a selection of files
+## 1.2 - Download reference sequences
+​
+In this example, we download a __lot__ of reference sequences. The final Kraken 2 database will **require around 500 GB** to build using these references. Consider choosing only a subset of the references if you don't have access to that amount of RAM, for example only archaea, bacteria, viral, and protozoa. This will also save you a lot of time.
 
-### * OBS if RAM is limited on your server limit the number of input genomes 
-(The final kraken2 database of all ncbi complete and chromosome sequences plus all annotated GTDB genomes will require near 500GB of memory)
-
-
-* Download complete genomes from NCBI refseq/genbank
+Download complete genomes from NCBI refseq/genbank
 ```
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H
