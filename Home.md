@@ -2,6 +2,8 @@
 
 Flexible Taxonomy Databases - A cross platform tool for customization and merging of various taxonomic classification sources.
 
+New to FlexTaxD? Here is a [Walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough---merge-NCBI-with-GTDB) to get started!
+
 Supported sources in version later than v0.2.0:
 * QIIME (GTDB)
 * NCBI
