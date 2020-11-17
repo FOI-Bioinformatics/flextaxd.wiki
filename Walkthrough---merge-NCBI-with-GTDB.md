@@ -228,6 +228,7 @@ Then, initiate building of the Ganon database using the merged FlexTaxD taxonomy
 flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data/ -p 60 --verbose --logs build_ganon_logs --create_db --db_name NCBI_GTDB_merge_ganondb --dbprogram ganon
 ```
 ​
+
 [GTDB]: https://gtdb.ecogenomic.org/
 
 [ncbi-genome-download]: https://github.com/kblin/ncbi-genome-download
