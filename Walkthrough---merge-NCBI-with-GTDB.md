@@ -10,7 +10,7 @@ We will first setup a self-contained conda environment with flextaxd installed:
 conda create -n flextaxd flextaxd 
 ```
 
-(For user new to conda please see the [conda guide](https://bioconda.github.io/user/install.html) )
+(For user new to conda please see the [conda guide])
 
 For this walkthrough we will also install [ncbi-genome-download] and [Kraken 2] - the read classifier we will use in this example. Please note that you can also use for example KrakenUniq or Ganon.
 
