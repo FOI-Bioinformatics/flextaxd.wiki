@@ -4,6 +4,8 @@ Flexible Taxonomy Databases - A cross platform tool for customization and mergin
 
 New to FlexTaxD? Here is a [Walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough---merge-NCBI-with-GTDB) to get started!
 
+![FlexTaxD](https://github.com/FOI-Bioinformatics/flextaxd/blob/master/FlexTaxD_workflow_web.pdf)
+
 Supported sources in version later than v0.2.0:
 * QIIME (GTDB)
 * NCBI
