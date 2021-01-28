@@ -5,7 +5,7 @@
 1. Download the latest ncbi nodes.dmp and names.dmp
 
 (Optional)
-1b. Add NCBI annotations  Download NCBI genome annotation file (nucl_gb.accession2taxid.gz)
+    1b. Add NCBI annotations  Download NCBI genome annotation file (nucl_gb.accession2taxid.gz)
 
 2. Build database - the names.dmp file will be automatically deteced (must be in same path as nodes.dmp)
 
