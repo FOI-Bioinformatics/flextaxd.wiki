@@ -90,14 +90,17 @@ cellular_organism       Bacteria        domain
 ```
 
 
-### FlexTaxD commands
+### Create FlexTaxD databases
 ```
 flextaxd -db base.db -tf base_tree.txt --verbose --logs logs/GTDB
 flextaxd -db bac120.db -tf bac120_taxonomy.tsv -tt QIIME --verbose --logs logs/GTDB
 flextaxd -db ar122.db -tf ar122_taxonomy.tsv -tt QIIME --verbose --logs logs/GTDB
+cp base.db GTDB_16S_database.db
 ```
 
-### Merge databases
+
+
+### Merge databases 
 ```
 flextaxd -db GTDB_16S_database.db -md bac120.db --parent "Bacteria" --verbose --logs logs/GTDB
 flextaxd -db GTDB_16S_database.db -md ar122.db --parent "Archaea" --verbose --logs logs/GTDB
