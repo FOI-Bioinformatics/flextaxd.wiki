@@ -16,6 +16,8 @@ basic:
   --force               use when script is implemented in pipeline to avoid
                         security questions on overwrite!
   --validate            Validate database format
+  --stats               Print some statistics from the database
+
 
 read_opts:
   Source options
@@ -45,6 +47,7 @@ mod_opts:
   -p , --parent         Parent from which to add (replace see below) branch
   --replace             Add if existing children of parents should be removed!
   --clean_database      Clean up database from unannotated nodes
+  --skip_annotation     Do not automatically add annotation when creating GTDB database
 
 output_opts:
   Output options
