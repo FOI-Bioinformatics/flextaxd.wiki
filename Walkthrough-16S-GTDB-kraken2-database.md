@@ -23,13 +23,17 @@ conda activate flextaxd
 # Install a read classifier (here, Kraken 2 is used)
 conda install kraken2
 ```
-## 1.2 Fetch source files from https://zenodo.org/record/4409439
+## 1.2 Fetch source files 
+from https://zenodo.org/record/4409439
 _Ali Alishum. (2021). DADA2 formatted 16S rRNA gene sequences for both bacteria & archaea (Version Version 4.1) [Data set]. Zenodo. http://doi.org/10.5281/zenodo.4409439_
 ```
 16S database files
 wget https://zenodo.org/record/4409439/files/GTDB_arc_bact_taxo.txt
 wget https://zenodo.org/record/4409439/files/GTDB_bac120_arc122_ssu_r95_Species.fa.gz
-
+```
+Download the GTDBtaxonomy: 
+Parks, D.H., Chuvochina, M., Chaumeil, PA. et al. A complete domain-to-species taxonomy for Bacteria and Archaea. Nat Biotechnol 38, 1079–1086 (2020). GTDB
+```
 GTDB source directly
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/bac120_taxonomy.tsv
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.tsv
