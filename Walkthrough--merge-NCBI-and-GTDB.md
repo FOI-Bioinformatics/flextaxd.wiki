@@ -71,7 +71,7 @@ cd source/gtdb
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/bac120_taxonomy.tsv
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.tsv
 ```
-Reference Parks, D.H., Chuvochina, M., Chaumeil, PA. et al. A complete domain-to-species taxonomy for Bacteria and Archaea. Nat Biotechnol 38, 1079–1086 (2020). https://doi.org/10.1038/s41587-020-0501-8 [GTDB](https://gtdb.ecogenomic.org/)
+Parks, D.H., Chuvochina, M., Chaumeil, PA. et al. A complete domain-to-species taxonomy for Bacteria and Archaea. Nat Biotechnol 38, 1079–1086 (2020). https://doi.org/10.1038/s41587-020-0501-8 [GTDB](https://gtdb.ecogenomic.org/)
 ## 1.4 - Checkpoint
 ​
 Great, you have now downloaded reference sequences from NCBI and taxonomies from both NCBI and GTDB. Your working directory should look something like this:
