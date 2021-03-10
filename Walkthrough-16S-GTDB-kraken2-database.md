@@ -25,7 +25,7 @@ conda install kraken2
 ```
 ## 1.2 Fetch source files 
 from [zedono_record](https://zenodo.org/record/4409439)
-_Ali Alishum. (2021). DADA2 formatted 16S rRNA gene sequences for both bacteria & archaea (Version Version 4.1) [Data set]. [Zenodo](http://doi.org/10.5281/zenodo.4409439_). 
+Ali Alishum. (2021). DADA2 formatted 16S rRNA gene sequences for both bacteria & archaea (Version Version 4.1) [Data set]. [Zenodo](http://doi.org/10.5281/zenodo.4409439_). 
 ```
 16S database files
 wget https://zenodo.org/record/4409439/files/GTDB_arc_bact_taxo.txt
