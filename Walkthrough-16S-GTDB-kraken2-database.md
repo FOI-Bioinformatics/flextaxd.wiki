@@ -1,6 +1,6 @@
 (This walkthrough is work in progress and is not yet fully described or thoroughly tested)
 
-In this walkthrough we will show two ways of creating a Kraken2 16S database with FlexTaxD.
+In this walkthrough we will show two ways of creating a Kraken2 16S database with FlexTaxD using GTDB taxonomy .
 
 # 1 - Setup
 ## 1.1 - Environments
@@ -81,7 +81,11 @@ flextaxd-create -db 16S_database.db --create_db --db_name GTDB_arc_bact_taxo_kra
 ```
 
 ### 3.1 Process version 2
-(Create file with base roots (Unless NCBI is used as source)
+
+#### 3.1.1 Database root 
+We start this process with creating the base taxonomy to allow the two sources Archaea and Bacteria to be merged. 
+Below is the most basic tree with the two nodes that we want to merge. Check the [formats](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Formats) to make sure that the file is properly formatted.
+
 ```base_tree.txt
 parent  child   rank
 root    cellular_organism       no rank
@@ -89,8 +93,11 @@ cellular_organism       Archaea domain
 cellular_organism       Bacteria        domain
 ```
 
+One alternative is to use NCBI as a source check points 2.1 to 3 here [Merge NCBI and GTDB walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough--merge-NCBI-and-GTDB)
 
-### Create FlexTaxD databases
+
+### 3.1.2 Create FlexTaxD databases
+Create the nessesary FlexTaxD databases for the merge.
 ```
 flextaxd -db base.db -tf base_tree.txt --verbose --logs logs/GTDB
 flextaxd -db bac120.db -tf bac120_taxonomy.tsv -tt QIIME --verbose --logs logs/GTDB
@@ -98,16 +105,25 @@ flextaxd -db ar122.db -tf ar122_taxonomy.tsv -tt QIIME --verbose --logs logs/GTD
 cp base.db GTDB_16S_database.db
 ```
 
-
-
-### Merge databases 
+### 3.1.3 Merge databases 
+Merge the databases with the base tree. If NCBI is used as a base remember to add the `--replace` parameter. 
 ```
 flextaxd -db GTDB_16S_database.db -md bac120.db --parent "Bacteria" --verbose --logs logs/GTDB
 flextaxd -db GTDB_16S_database.db -md ar122.db --parent "Archaea" --verbose --logs logs/GTDB
 ```
 
-### Dump database
+### 3.1.4 Dump database
+Export the database to nodes.dmp and names.dmp and the build kraken2 database.
 ```
 flextaxd -db GTDB_16S_database.db --dump -o taxonomy --dbprogram kraken2 --verbose --logs logs/GTDB
 flextaxd-create -db GTDB_16S_database.db --create_db --db_name GTDB_orig_krakendb --genomes_path genomes --dbprogram kraken2 -o taxonomy --verbose
+```
+
+### 3.1.5 Bracken analysis
+It is possible to use this database for further downstream analysis with bracken, to simplify this process and the bracken database build add the ´--keep´parameter to the `flextaxd-create`command in 3.1.4 this will keep the library and taxonomy files in the kraken2 directory which are nessesary for bracken database build. Here is a guide to use bracken [bracken](https://github.com/jenniferlu717/Bracken) However below follows an example on how the bracken database can be created
+
+```
+conda install bracken
+flextaxd-create -db GTDB_16S_database.db --create_db --db_name GTDB_orig_krakendb --genomes_path genomes --dbprogram kraken2 -o taxonomy --verbose --keep
+bracken-build -d GTDB_orig_krakendb  -t 8 -k 35 -l 600
 ```
