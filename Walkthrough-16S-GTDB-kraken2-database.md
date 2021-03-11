@@ -47,11 +47,11 @@ wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.
 
 ### version 2 (GTDB source)
 The GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa file was modified changing GB_GCF_00000000_1 "_[1-5]" to GCF_00000000.1  .[1-5] as this is the standard format from Genbank/Refseq and GTDB. The command below also removes the "GB_" and or "RS_" from the output. 
-The file headers are expected to change from
+The file headers in the fasta file are expected to change from
 ```
 >GS_GCF_XXX_1
 to
-GCF_XXX.1
+>GCF_XXX.1
 ```
 
 ```
