@@ -13,7 +13,7 @@ conda create -n flextaxd flextaxd
 
 (For user new to conda please see the [conda guide])
 
-For this walkthrough we will also install [ncbi-genome-download] and [Kraken 2] - the read classifier we will use in this example. Please note that you can also use for example KrakenUniq or Ganon.
+For this walkthrough we will also install [Kraken 2] - the read classifier we will use in this example. Please note that you can also use for example KrakenUniq or Ganon.
 
 
 ```
