@@ -134,7 +134,7 @@ flextaxd-create -db GTDB_16S_database.db --create_db --db_name GTDB_orig_krakend
 ```
 
 ### 3.1.5 Bracken analysis
-It is possible to use this database for further downstream analysis with bracken, to simplify this process and the bracken database build add the ´--keep´parameter to the `flextaxd-create`command in 3.1.4 this will keep the library and taxonomy files in the kraken2 directory which are nessesary for bracken database build. Here is a guide to use [bracken](https://github.com/jenniferlu717/Bracken) However below follows an example on how the bracken database can be created
+It is possible to use this database for further downstream analysis with bracken, to simplify this process and the bracken database build add the ´--keep´parameter to the `flextaxd-create`command in 3.1.4 this will keep the library and taxonomy files in the kraken2 directory which are nessesary for bracken database build. Here is a guide to use [bracken](https://github.com/jenniferlu717/Bracken). Below is an example how create a bracken database on the merged GTDB 16S database
 
 ```
 conda install bracken
