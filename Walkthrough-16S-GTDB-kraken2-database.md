@@ -1,6 +1,6 @@
 (This walkthrough is work in progress and is not yet fully described or thoroughly tested)
 
-In this walkthrough we will show two ways of creating a Kraken2 16S database with FlexTaxD using GTDB taxonomy .
+In this walkthrough we will show two ways of creating a Kraken2 16S database with FlexTaxD using GTDB taxonomy. One major difference between the two methods is that the second method keeps the NCBI level structure in GTDB (Genus Speces etc) which can make intepretations easier.
 
 # 1 - Setup
 ## 1.1 - Environments
@@ -42,10 +42,10 @@ wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.
 
 ## 1.3 Prepare genomes
 
-### Version 1 (zedodo source)
+### Method 1 (zedodo source)
 ```awk '/^>/ {close(F) ; F = substr($1,2,length($1)-1)".fasta"} {print >> F}' GTDB_bac120_arc122_ssu_r95_Species.fa```
 
-### version 2 (GTDB source)
+### Method 2 (GTDB source)
 The GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa file was modified changing GB_GCF_00000000_1 "_[1-5]" to GCF_00000000.1  .[1-5] as this is the standard format from Genbank/Refseq and GTDB. The command below also removes the "GB_" and or "RS_" from the output. 
 The file headers in the fasta file are expected to change from
 ```
@@ -68,7 +68,7 @@ Thanks to @HitMonk for the awk commands preparing the 16S datafile for FlexTaxD
 
 ## 1.4 Two ways of creating your Kraken2 16S database with FlexTaxD
 
-### 2.1 Process version 1
+### 2.1 Process method 1
 
 prepare files
 ```
@@ -94,7 +94,7 @@ Create kraken database
 flextaxd-create -db 16S_database.db --create_db --db_name GTDB_arc_bact_taxo_krakendb --genomes_path GBRS_genomes --dbprogram kraken2 -o taxonomy --verbose --processes 40
 ```
 
-### 3.1 Process version 2
+### 3.1 Process method 2
 
 #### 3.1.1 Database root 
 We start this process with creating the base taxonomy to allow the two sources Archaea and Bacteria to be merged. 
