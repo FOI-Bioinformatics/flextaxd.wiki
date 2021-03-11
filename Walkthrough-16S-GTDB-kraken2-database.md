@@ -56,8 +56,10 @@ to
 
 ```
 sed -i 's/_1 /.1 /g' GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa
-Then for 2-5
+sed -i 's/_2 /.2 /g' GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa
+#Then for 3-5
 
+# Observe the difference from version 1 here the substr start has changed from 2 to 5 to remove "GB_" "RS_" in the headers
 awk '/^>/ {close(F) ; F = substr($1,5,length($1)-1)".fasta"} {print >> F}' GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa
 ```
 
