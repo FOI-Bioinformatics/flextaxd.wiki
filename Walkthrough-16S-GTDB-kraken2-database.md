@@ -42,10 +42,10 @@ wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.
 
 ## 1.3 Prepare genomes
 
-### version 1 for zedodo source
+### Version 1 (zedodo source)
 ```awk '/^>/ {close(F) ; F = substr($1,2,length($1)-1)".fasta"} {print >> F}' GTDB_bac120_arc122_ssu_r95_Species.fa```
 
-### version 2 for GTDB source directly 
+### version 2 (GTDB source)
 The GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa file was modified changing GB_GCF_00000000_1 "_[1-5]" to GCF_00000000.1  .[1-5] as this is the standard format from Genbank/Refseq and GTDB. The command below also removes the "GB_" and or "RS_" from the output. 
 ```
 sed -i 's/_1 /.1 /g' GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa
