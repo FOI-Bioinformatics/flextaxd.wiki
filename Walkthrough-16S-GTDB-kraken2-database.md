@@ -1,4 +1,4 @@
-(This walkthrough is work in progress and is not yet fully described or thoroughly tested)
+(This walkthrough is work in progress and is not yet fully tested)
 
 In this walkthrough we will show two ways of creating a Kraken2 16S database with FlexTaxD using GTDB taxonomy. One major difference between the two methods is that the second method keeps the NCBI level structure in GTDB (Genus Speces etc) which can make intepretations easier.
 
