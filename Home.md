@@ -2,7 +2,7 @@
 
 Flexible Taxonomy Databases - A cross platform tool for customization and merging of various taxonomic classification sources.
 
-New to FlexTaxD? Here is a [Walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough---merge-NCBI-with-GTDB) [16S Walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough-16S-GTDB-kraken2-database) to get started!
+New to FlexTaxD? Here is a ([Walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough---merge-NCBI-with-GTDB), [16S Walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough-16S-GTDB-kraken2-database)) to get started!
 
 ![FlexTaxD](https://github.com/FOI-Bioinformatics/flextaxd/blob/master/FlexTaxD_workflow_web.png)
 
