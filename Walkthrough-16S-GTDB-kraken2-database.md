@@ -103,8 +103,8 @@ Below is the most basic tree with the two nodes that we want to merge. Check the
 ```base_tree.txt
 parent  child   rank
 root    cellular_organism       no rank
-cellular_organism       Archaea domain
-cellular_organism       Bacteria        domain
+cellular_organism       Archaea kingdom
+cellular_organism       Bacteria        kingdom
 ```
 
 One alternative is to use NCBI as a source check points 2.1 to 3 here [Merge NCBI and GTDB walkthrough](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Walkthrough--merge-NCBI-and-GTDB)
