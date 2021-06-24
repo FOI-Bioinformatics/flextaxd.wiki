@@ -1,4 +1,4 @@
-(This walkthrough is work in progress and is not yet fully tested)
+(This walkthrough is work in progress and is not yet fully tested) SILVA input data is supported from version 0.4.1
 
 In this walkthrough we will show how to create a Kraken2 16S database  with FlexTaxD using SILVA taxonomy and sequences. 
 
