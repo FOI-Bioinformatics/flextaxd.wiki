@@ -27,7 +27,7 @@ conda install kraken2
 
 ```
 16S database files
-
+wget https://www.arb-silva.de/fileadmin/silva_databases/current/Exports/SILVA_138.1_SSURef_tax_silva.fasta.gz
 ```
 
 ## 1.3 Prepare genomes
