@@ -24,7 +24,7 @@ conda activate flextaxd
 conda install kraken2
 ```
 ## 1.2 Fetch source files from SILVA 
-[Taxonomy](https://www.arb-silva.de/no_cache/download/archive/current/Exports/taxonomy/)
+[Taxonomy](https://www.arb-silva.de/no_cache/download/archive/current/Exports/taxonomy/) | 
 [Fasta sequences](https://www.arb-silva.de/no_cache/download/archive/current/Exports/)
 
 ```
