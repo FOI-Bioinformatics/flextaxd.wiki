@@ -23,7 +23,7 @@ conda activate flextaxd
 # Install a read classifier (here, Kraken 2 is used)
 conda install kraken2
 ```
-## 1.2 Fetch source files from SILVA 
+## 1.2 Fetch source files from SILVA archive
 [Taxonomy](https://www.arb-silva.de/no_cache/download/archive/current/Exports/taxonomy/) | 
 [Fasta sequences](https://www.arb-silva.de/no_cache/download/archive/current/Exports/)
 
