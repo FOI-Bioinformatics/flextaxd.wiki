@@ -7,8 +7,8 @@ FlexTaxD currently supports the following input/output formats, see specificatio
 * NCBI
 * CanSNPer
 * MPI(-style) (Renamed from v0.4.2 previously named QIIME)
-     QIIME supports QIIME and GTDB taxonomy (Genomeid - QIIME formatted annotation) see GTDB taxonomy format. 
-     SILVA Modification to allow silva taxonomy to be processed without modifications  (Supported from v0.4.1)
+     * QIIME supports QIIME and GTDB taxonomy (Genomeid - QIIME formatted annotation) see GTDB taxonomy format. 
+     * SILVA Modification to allow silva taxonomy to be processed without modifications  (Supported from v0.4.1)
 
 * Genome2taxid annotation format
 
