@@ -5,23 +5,19 @@ In this walkthrough we will show how to create a Kraken2 16S database  with Flex
 # 1 - Setup
 ## 1.1 - Environments
 
-We will first setup a self-contained conda environment with flextaxd installed:
+We will first setup a self-contained conda environment with flextaxd and kraken2:
 
 ```
-conda create -n flextaxd flextaxd 
+conda create -n flextaxd flextaxd kraken2
 ```
+Please note that you can also use for example KrakenUniq or Ganon.
 
 (For user new to conda please see the [conda guide])
-
-For this walkthrough we will also install [Kraken 2] - the read classifier we will use in this example. Please note that you can also use for example KrakenUniq or Ganon.
 
 
 ```
 # Remember to activate the flextaxd environment
-conda activate flextaxd
-​
-# Install a read classifier (here, Kraken 2 is used)
-conda install kraken2
+conda activate flextaxd​
 ```
 ## 1.2 Fetch source files from SILVA archive
 [Taxonomy](https://www.arb-silva.de/no_cache/download/archive/current/Exports/taxonomy/) | 
