@@ -17,7 +17,6 @@ Please note that you can also use for example KrakenUniq or Ganon.
 ```
 # Remember to activate the flextaxd environment
 conda activate flextaxd
-​
 ```
 ## 1.2 Fetch source files 
 from [zedono_record](https://zenodo.org/record/4409439)
