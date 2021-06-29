@@ -136,3 +136,12 @@ conda install bracken
 flextaxd-create -db GTDB_16S_database.db --create_db --db_name GTDB_orig_krakendb --genomes_path genomes --dbprogram kraken2 -o taxonomy --verbose --keep
 bracken-build -d GTDB_orig_krakendb  -t 8 -k 35 -l 600
 ```
+
+
+[GTDB]: https://gtdb.ecogenomic.org/
+
+[ncbi-genome-download]: https://github.com/kblin/ncbi-genome-download
+
+[Kraken 2]: https://github.com/DerrickWood/kraken2
+
+[conda guide]: https://bioconda.github.io/user/install.html
