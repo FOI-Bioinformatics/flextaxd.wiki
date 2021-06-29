@@ -5,7 +5,12 @@ In this walkthrough we will show two ways of creating a Kraken2 16S database wit
 # 1 - Setup
 ## 1.1 - Environments
 
-We will first setup a self-contained conda environment with flextaxd and kraken2:
+Install mamba in your base conda environment. 
+```
+conda install mamba -n base -c conda-forge
+```
+
+We will then create a self-contained conda environment with flextaxd and kraken2:
 
 ```
 conda create -n flextaxd flextaxd kraken2
