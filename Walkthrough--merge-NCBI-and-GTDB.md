@@ -4,10 +4,10 @@ In this walkthrough we demonstrate how to exchange the Bacteria and Archaea bran
 
 ## 1.1 - Environments
 
-We will first setup a self-contained conda environment with flextaxd installed:
+We will first setup a self-contained conda environment with flextaxd, kraken2 and ncbi-genome-download:
 
 ```
-conda create -n flextaxd flextaxd 
+conda create -c conda-forge -c bioconda -n flextaxd flextaxd kraken2 ncbi-genome-download
 ```
 
 (For user new to conda please see the [conda guide])
@@ -18,12 +18,7 @@ For this walkthrough we will also install [ncbi-genome-download] and [Kraken 2] 
 ```
 # Remember to activate the flextaxd environment
 conda activate flextaxd
-​
-# Install the tool for downloading reference sequences
-conda install ncbi-genome-download
-​
-# Install a read classifier (here, Kraken 2 is used)
-conda install kraken2
+
 ```
 
 ## 1.2 - Download reference sequences
