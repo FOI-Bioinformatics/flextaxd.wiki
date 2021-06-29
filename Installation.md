@@ -5,7 +5,7 @@ ncbi-genome-download
 # Installation
 ```
 ## Using conda
-conda install -c conda-forge -c bioconda -c defaults flextaxd
+conda install -c conda-forge -c bioconda flextaxd
 
 ## Manual install python - download git release https://github.com/FOI-Bioinformatics/flextaxd and run
 python setup.py install
