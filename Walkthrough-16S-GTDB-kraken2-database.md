@@ -13,7 +13,7 @@ conda install mamba -n base -c conda-forge
 We will then create a self-contained conda environment with flextaxd and kraken2:
 
 ```
-conda create -n flextaxd flextaxd kraken2
+mamba create -n flextaxd flextaxd kraken2
 ```
 Please note that you can also use for example KrakenUniq or Ganon.
 
