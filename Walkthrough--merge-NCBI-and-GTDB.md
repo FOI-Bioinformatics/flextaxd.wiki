@@ -18,7 +18,6 @@ For this walkthrough we will also install [ncbi-genome-download] and [Kraken 2] 
 ```
 # Remember to activate the flextaxd environment
 conda activate flextaxd
-
 ```
 
 ## 1.2 - Download reference sequences
