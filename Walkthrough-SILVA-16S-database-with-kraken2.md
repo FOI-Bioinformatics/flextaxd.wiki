@@ -54,3 +54,11 @@ Create kraken database
 ```
 flextaxd-create -db 16S_database.db --create_db --db_name GTDB_arc_bact_taxo_krakendb --genomes_path GBRS_genomes --dbprogram kraken2 -o taxonomy --verbose --processes 40 --dump
 ```
+
+[GTDB]: https://gtdb.ecogenomic.org/
+
+[ncbi-genome-download]: https://github.com/kblin/ncbi-genome-download
+
+[Kraken 2]: https://github.com/DerrickWood/kraken2
+
+[conda guide]: https://bioconda.github.io/user/install.html
