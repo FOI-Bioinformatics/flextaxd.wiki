@@ -51,7 +51,7 @@ wget https://www.arb-silva.de/fileadmin/silva_databases/current/Exports/SILVA_13
 ## 1.4 Create the flextaxd taxonomy databsae and write out names.dmp and nodes.dmp
 
 ```
-flextaxd -db testsilva.db -tf tax_slv_ssu_138.1.txt.gz -tt SILVA --genomeid2taxid silva_genomeid_2_taxid.txt --verbose --dbprogram kraken2 --dump
+flextaxd -db 16S_database.db -tf tax_slv_ssu_138.1.txt.gz -tt SILVA --genomeid2taxid silva_genomeid_2_taxid.txt --verbose --dbprogram kraken2 --dump
 ```
 
 
