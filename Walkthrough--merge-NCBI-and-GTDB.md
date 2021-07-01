@@ -95,14 +95,15 @@ Great, you have now downloaded reference sequences from NCBI and taxonomies from
         └── taxdmp.zip
 ```
 
-## Also check the large files to make sure they transfered correctly
+#### Also check the large files to make sure they transfered correctly
 ```
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz.md5
 
 cat nucl_gb.accession2taxid.gz.md5
 md5sum source/ncbi/nucl_gb.accession2taxid.gz
 ```
-#compare the two and make sure they have the same number!
+Compare the two and make sure they have the same number!
+
 
 If everything is in order, great! You are now ready to move on to creating the FlexTaxD databases.
 
