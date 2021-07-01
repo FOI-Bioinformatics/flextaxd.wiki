@@ -31,7 +31,7 @@ In this example, we download a __lot__ of reference sequences. The final Kraken 
 Download test dataset, download archaea, three bacterial genera and human reference genome
 ```
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Streptomyces,Escherichia,Yersinia" bacteria
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Streptomyces,Escherichia,Yersinia,Francisellaceae" bacteria
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Homo sapiens" vertebrate_mammalian 
 ```
 
@@ -59,8 +59,8 @@ Download the GTDBtaxonomy: [Downloads GTDB](https://data.ace.uq.edu.au/public/gt
 ```
 mkdir source/gtdb
 cd source/gtdb
-wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/bac120_taxonomy.tsv
-wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ar122_taxonomy.tsv
+wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/bac120_taxonomy_r202.tsv
+https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/ar122_taxonomy_r202.tsv
 ```
 Parks, D.H., Chuvochina, M., Chaumeil, PA. et al. A complete domain-to-species taxonomy for Bacteria and Archaea. Nat Biotechnol 38, 1079–1086 (2020). [GTDB](https://gtdb.ecogenomic.org/)
 ## 1.4 - Checkpoint
@@ -121,8 +121,8 @@ Create FlexTaxD databases based on the GTDB taxonomies for Archaea and Bacteria.
 ​
 ```
 # Standing in your working directory
-flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy.tsv -tt QIIME --verbose --logs NCBI_GTDB_merge_log
-flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy.tsv -tt QIIME --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db databases/bac120_gtdb.db -tf source/gtdb/bac120_taxonomy_r202.tsv -tt QIIME --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db databases/ar122_gtdb.db -tf source/gtdb/ar122_taxonomy_r202.tsv -tt QIIME --verbose --logs NCBI_GTDB_merge_log
 ```
 
 ## 2.3 - Clean the database
