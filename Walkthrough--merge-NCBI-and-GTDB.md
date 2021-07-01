@@ -28,17 +28,24 @@ conda activate flextaxd
 ​
 In this example, we download a __lot__ of reference sequences. The final Kraken 2 database will **require around 500 GB** to build using these references. Consider choosing only a subset of the references if you don't have access to that amount of RAM, for example only archaea, bacteria, viral, and protozoa. This will also save you a lot of time.
 
-Download complete genomes from NCBI refseq/genbank
+Download test dataset, download archaea, three bacterial genera and human reference genome
 ```
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq fungi -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq invertebrate -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq plant -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq protozoa -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_mammalian -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_other -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral -H
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Streptomyces,Escherichia,Yersinia" bacteria
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Homo sapiens" vertebrate_mammalian 
+```
+
+Example for downloading all genomes from NCBI refseq/genbank
+```
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq fungi -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq invertebrate -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq plant -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq protozoa -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_mammalian -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_other -H
+#ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral -H
 #ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq metagenomes -H  (unsupported in refseq, not included in example)
 ```
 
