@@ -42,7 +42,18 @@ ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacte
     * GTDB bac120_taxonomy
     * GTDB ar122_taxonomy
 
-Download the NCBI taxonomy:
+Download the GTDBtaxonomy: [Downloads GTDB](https://data.ace.uq.edu.au/public/gtdb/data/releases/)
+```
+mkdir source/gtdb
+cd source/gtdb
+wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/bac120_taxonomy_r202.tsv
+https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/ar122_taxonomy_r202.tsv
+
+cd ../../
+```
+Parks, D.H., Chuvochina, M., Chaumeil, PA. et al. A complete domain-to-species taxonomy for Bacteria and Archaea. Nat Biotechnol 38, 1079–1086 (2020). [GTDB](https://gtdb.ecogenomic.org/)
+
+Download the NCBI taxonomy: (After starting nucl_gb.accession2taxid.gz download, have a coffe break, it is a huge file!)
 ```
 # Standing in your working directory
 mkdir -p source/ncbi
@@ -55,14 +66,7 @@ unzip taxdmp.zip
 cd ../../ 
 ```
 
-Download the GTDBtaxonomy: [Downloads GTDB](https://data.ace.uq.edu.au/public/gtdb/data/releases/)
-```
-mkdir source/gtdb
-cd source/gtdb
-wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/bac120_taxonomy_r202.tsv
-https://data.ace.uq.edu.au/public/gtdb/data/releases/release202/202.0/ar122_taxonomy_r202.tsv
-```
-Parks, D.H., Chuvochina, M., Chaumeil, PA. et al. A complete domain-to-species taxonomy for Bacteria and Archaea. Nat Biotechnol 38, 1079–1086 (2020). [GTDB](https://gtdb.ecogenomic.org/)
+
 ## 1.4 - Checkpoint
 ​
 Great, you have now downloaded reference sequences from NCBI and taxonomies from both NCBI and GTDB. Your working directory should look something like this:
@@ -91,6 +95,15 @@ Great, you have now downloaded reference sequences from NCBI and taxonomies from
         └── taxdmp.zip
 ```
 
+## Also check the large files to make sure they transfered correctly
+```
+wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz.md5
+
+cat nucl_gb.accession2taxid.gz.md5
+md5sum source/ncbi/nucl_gb.accession2taxid.gz
+```
+#compare the two and make sure they have the same number!
+
 If everything is in order, great! You are now ready to move on to creating the FlexTaxD databases.
 
 # 2 - Create FlexTaxD databases 
@@ -105,6 +118,8 @@ Create a NCBI-based FlexTaxD taxonomy database from names.dmp and nodes.dmp:
 ​
 ```
 # Standing in your working directory
+mkdir databases
+
 flextaxd -db databases/NCBI_GTDB_merge.db -tf source/ncbi/nodes.dmp -tt NCBI --genomeid2taxid source/ncbi/nucl_gb.accession2taxid.gz --verbose --logs NCBI_GTDB_merge_log --genomes_path data/refseq/
 ```
 
