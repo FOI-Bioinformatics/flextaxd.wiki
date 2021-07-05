@@ -149,7 +149,7 @@ This step is recommended because GTDB has renamed and moved nodes (with respect 
 This function also remove any nodes in the database (and their paths) with no annotated genome.
 
 ```
-flextaxd -db NCBI_GTDB_merge.db --clean_database --verbose --log NCBI_GTDB_merge_log 
+flextaxd -db databases/NCBI_GTDB_merge.db --clean_database --verbose --log NCBI_GTDB_merge_log 
 ```
 
 If no genomes were annotated in 2.1 add the parameter "--taxonomy_type NCBI". This will make sure to keep top level nodes (under root) so that a database with Archaea for example can be merged without the need to add an Archaea node under root (clean_database with no annotations will otherwise remove all nodes but root). 
@@ -161,8 +161,8 @@ We are now ready to replace the Bacteria and Archaea nodes in the base taxonomy 
 (--replace will remove all data below given parent, but save any matching taxids of the source database)
 ```
 ## Observe that --replace is nessesary in all cases where downstream nodes doesn´t match up perfectly!
-flextaxd -db NCBI_GTDB_merge.db -md databases/ar122_gtdb.db --parent Archaea --replace --verbose --logs NCBI_GTDB_merge_log
-flextaxd -db NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria --replace --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db databases/NCBI_GTDB_merge.db -md databases/ar122_gtdb.db --parent Archaea --replace --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db databases/NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent Bacteria --replace --verbose --logs NCBI_GTDB_merge_log
 ```
 
 ## 3.1 - Add in specifications for species of interest (**Optional**)
