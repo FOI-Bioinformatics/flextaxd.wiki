@@ -252,6 +252,8 @@ Then, initiate building of the Ganon database using the merged FlexTaxD taxonomy
 flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data/ -p 60 --verbose --logs build_ganon_logs --create_db --db_name NCBI_GTDB_merge_ganondb --dbprogram ganon
 ```
 ​
+## 6. Additional examples
+
 Example code for downloading all genomes from NCBI refseq/genbank
 ```
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
