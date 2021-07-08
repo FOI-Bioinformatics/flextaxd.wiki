@@ -31,7 +31,7 @@ In this example, we download a __lot__ of reference sequences. The final Kraken 
 Download test dataset, download archaea, three bacterial genera and human reference genome
 ```
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Streptomyces,Escherichia,Yersinia,Francisellaceae" bacteria
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Streptomyces,Escherichia,Yersinia,Francisella" bacteria
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Homo sapiens" vertebrate_mammalian 
 ```
 
