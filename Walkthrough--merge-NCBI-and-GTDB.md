@@ -191,6 +191,11 @@ flextaxd -db databases/francisella.db -tf tutorial/custom_tree_test.txt --genome
 flextaxd -db databases/NCBI_GTDB_merge.db -md databases/francisella.db --parent Francisella --replace --verbose --logs NCBI_GTDB_merge_log
 ```
 
+## 3.3 - Download the annotated genomes
+
+```
+flextaxd-create -db databases/francisella.db --genomes_path data/ --download -p 50 --verbose --logs download_logs
+```
 
 # 4 - Export taxonomy to NCBI format
 ​
