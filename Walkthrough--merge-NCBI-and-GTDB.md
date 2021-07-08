@@ -79,8 +79,8 @@ Great, you have now downloaded reference sequences from NCBI and taxonomies from
 │       └── [omitted for brevity]
 └── source
     ├── gtdb
-    │   ├── ar122_taxonomy.tsv
-    │   └── bac120_taxonomy.tsv
+    │   ├── ar122_taxonomy_r202.tsv
+    │   └── bac120_taxonomy_r202.tsv
     └── ncbi
         ├── citations.dmp
         ├── delnodes.dmp
@@ -100,7 +100,7 @@ Great, you have now downloaded reference sequences from NCBI and taxonomies from
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz.md5
 
 cat nucl_gb.accession2taxid.gz.md5
-6ed30e058fbc39483c8bbc27c9e4844b
+6ed30e058fbc39483c8bbc27c9e4844b  (unless identical version as was used in the example this number will be different)
 md5sum source/ncbi/nucl_gb.accession2taxid.gz
 6ed30e058fbc39483c8bbc27c9e4844b  source/ncbi/nucl_gb.accession2taxid.gz
 ```
