@@ -222,10 +222,12 @@ Again, **if RAM resources are limited**, consider using only a subset of the inp
 
 ## 5.1 Create a Kraken 2 database
 ​
+
 ### 5.1.1 - Download additional GTDB genomes not in genome_path (**optional**)
 ​
 GTDB contains many genomes that are not complete nor in the refseq database, therefore there is an option to download annotated genomes with no reference in the given genome_path. In this example, files are downloaded using 50 threads to genomes_path/downloads, i.e. `data/downloads`.
 ​
+#### For the tutorial skip this step
 ```
 # Standing in working directory
 flextaxd-create -db databases/NCBI_GTDB_merge.db --genomes_path data --download -p 50 --verbose --logs download_logs
