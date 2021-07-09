@@ -30,9 +30,9 @@ In this example, we download a __lot__ of reference sequences. The final Kraken 
 
 Download test dataset, download archaea, three bacterial genera and human reference genome
 ```
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Streptomyces,Escherichia,Yersinia,Francisella" bacteria
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H --genera "Homo sapiens" vertebrate_mammalian 
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria --genera "Streptomyces,Escherichia,Yersinia,Francisella" bacteria
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria --genera "Homo sapiens" vertebrate_mammalian 
 ```
 
 * From ftp://ftp.ncbi.nih.gov/pub/taxonomy
@@ -197,6 +197,14 @@ flextaxd -db databases/NCBI_GTDB_merge.db -md databases/francisella.db --parent 
 flextaxd-create -db databases/francisella.db --genomes_path data/ --download -p 50 --verbose --logs download_logs
 ```
 
+Downloaded genomes example structure, don´t keep human_readable directory in the same hirearchy as flextaxd will use two copies of the same genome. One option is to have the main source of genomes in another location and link in the refseq/bacteria into "genomes" or "data"
+```
+genomes/downloads
+genomes/custom_folder
+genomes/refseq/bacteria <- /data/refseq/bacteria
+genomes/refseq/archaea <- /data/refseq/archaea
+```
+
 # 4 - Export taxonomy to NCBI format
 ​
 We have merged the taxonomies from NCBI and GTDB and now we want to export the final taxonomy to human-readable NCBI style taxonomy files. The output files will be placed in the directory 'taxonomy' as specified by `-o taxonomy`.
@@ -261,16 +269,16 @@ flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data
 
 Example code for downloading all genomes from NCBI refseq/genbank
 ```
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq fungi -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq invertebrate -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq plant -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq protozoa -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_mammalian -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_other -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral -H
-ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq metagenomes -H  (unsupported in refseq, not included in example)
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq fungi
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq invertebrate
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq plant
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq protozoa
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_mammalian
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq vertebrate_other
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq viral
+ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq metagenomes  (unsupported in refseq, not included in example)
 ```
 
 
