@@ -188,7 +188,7 @@ Use the files in the test directory of the FlexTaxD git to build the francisella
 
 ```
 flextaxd -db databases/francisella.db -tf tutorial/custom_tree_test.txt --genomeid2taxid tutorial/custom_genomes_test.txt
-flextaxd -db databases/NCBI_GTDB_merge.db -md databases/francisella.db --parent Francisella --replace --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db databases/NCBI_GTDB_merge.db -md databases/francisella.db --parent "Francisella tularensis" --replace --verbose --logs NCBI_GTDB_merge_log
 ```
 
 ## 3.3 - Download the annotated genomes
