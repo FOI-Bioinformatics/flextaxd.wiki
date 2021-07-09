@@ -252,7 +252,33 @@ run the quick test to check that everything is ok so far (uses only 10 genomes).
 flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data -p 60 --verbose --logs build_kraken_logs --create_db --db_name krakendb_test --dbprogram kraken2 --test
 ```
 
-If everything ran ok, we are ready to run all downloaded genomes
+If everything ran ok, check the kraken inspect file in krakendb_test/inspect.txt.gz
+
+If the file looks ok (example, will be different depending on the random genomes chosen for the test)
+```
+  0.00  0       0       U       0       unclassified
+100.00  2384592 0       R       1       root
+100.00  2384592 0       R1      131567    cellular organisms
+100.00  2384592 0       D       2           Bacteria
+100.00  2384592 0       P       1224          Proteobacteria
+100.00  2384592 316     C       1236            Gammaproteobacteria
+ 69.84  1665357 0       O       91347             Enterobacterales
+ 69.84  1665357 0       F       543                 Enterobacteriaceae
+ 69.84  1665357 0       G       561                   Escherichia
+ 69.84  1665357 1665357 S       562                     Escherichia coli
+ 30.15  718919  0       O       4000154           Francisellales
+ 30.15  718919  0       F       34064               Francisellaceae
+ 30.15  718919  0       G       262                   Francisella
+ 30.15  718919  583708  S       263                     Francisella tularensis
+  2.96  70611   25273   S1      5000002                   Francisella tularensis subsp. holarctica
+  1.14  27236   27236   S2      5000004                     Francisella tularensis subsp. holarctica B2
+  0.76  18102   18102   S2      5000003                     Francisella tularensis subsp. holarctica B16_japonica
+  1.52  36195   36195   S1      5000001                   Francisella tularensis subsp. mediasiatica
+  1.19  28405   28405   S1      5000000                   Francisella tularensis subsp. tularensis
+```
+
+If everything looks ok we are ready to run all downloaded genomes 
+(Time will scale with number of genomes, and increase with less number of processes).
 ```
 # Standing in working directory
 flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data -p 60 --verbose --logs build_kraken_logs --create_db --db_name NCBI_GTDB_merge_krakendb --dbprogram kraken2
