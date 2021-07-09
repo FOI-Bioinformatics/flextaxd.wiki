@@ -252,7 +252,7 @@ run the quick test to check that everything is ok so far (uses only 10 genomes).
 flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data -p 60 --verbose --logs build_kraken_logs --create_db --db_name krakendb_test --dbprogram kraken2 --test
 ```
 
-run all downloaded genomes
+If everything ran ok, we are ready to run all downloaded genomes
 ```
 # Standing in working directory
 flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data -p 60 --verbose --logs build_kraken_logs --create_db --db_name NCBI_GTDB_merge_krakendb --dbprogram kraken2
