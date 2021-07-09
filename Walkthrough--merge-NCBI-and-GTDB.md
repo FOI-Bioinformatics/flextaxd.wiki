@@ -246,7 +246,7 @@ Initiate building of a Kraken 2 database using the merged FlexTaxD taxonomy over
 
 ```
 # Standing in working directory
-flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data/refseq -p 60 --verbose --logs build_kraken_logs --create_db --db_name NCBI_GTDB_merge_krakendb --dbprogram kraken2
+flextaxd-create -db databases/NCBI_GTDB_merge.db -o taxonomy --genomes_path data -p 60 --verbose --logs build_kraken_logs --create_db --db_name NCBI_GTDB_merge_krakendb --dbprogram kraken2
 ```
 
 ## 5.2 Create a Ganon database
