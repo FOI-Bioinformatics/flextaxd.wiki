@@ -172,14 +172,14 @@ flextaxd -db databases/NCBI_GTDB_merge.db -md databases/bac120_gtdb.db --parent 
 git clone https://github.com/FOI-Bioinformatics/flextaxd.git
 ```
 
-Here we exemplify how to add a high-definition taxonomy for a node of interest. In this example, the branch rooted at the family Francisellaceae in the merged FlexTaxD database is exchanged with a FlexTaxD database containing only the updated Francisellceae taxonomy tree (francisella.db).
+Here we exemplify how to add a high-definition taxonomy for a node of interest. In this example, the branch rooted at the family Francisella tularensis in the merged FlexTaxD database is exchanged with a FlexTaxD database containing only the updated Francisella tularensis taxonomy tree (francisella.db).
 
 For details about how to add custom annotations see [Modify databases tutorial](https://github.com/FOI-Bioinformatics/flextaxd/wiki/Modify-databases-tutorial)
 
 Use the prepared francisella.db
 ```
 # Standing in your working directory
-flextaxd -db databases/NCBI_GTDB_merge.db -md tutorial/francisella.db --parent Francisella --replace --verbose --logs NCBI_GTDB_merge_log
+flextaxd -db databases/NCBI_GTDB_merge.db -md tutorial/francisella.db --parent "Francisella tularensis" --replace --verbose --logs NCBI_GTDB_merge_log
 ```
 
 ## 3.2 - Build francisella.db manually from example files (Example files available from flextaxd version 0.4.2)
