@@ -28,7 +28,7 @@ conda activate flextaxd
 ​
 In this example, we download a __lot__ of reference sequences. The final Kraken 2 database will **require around 500 GB** to build using these references. Consider choosing only a subset of the references if you don't have access to that amount of RAM, for example only archaea, bacteria, viral, and protozoa. This will also save you a lot of time.
 
-Download test dataset, download archaea, three bacterial genera and human reference genome
+Download test dataset, download archaea, four bacterial genera and the human reference genome
 ```
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq archaea
 ncbi-genome-download -p 20 -r 50 -l complete,chromosome -F fasta -s refseq bacteria --genera "Streptomyces,Escherichia,Yersinia,Francisella" bacteria
