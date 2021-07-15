@@ -149,10 +149,10 @@ This step is recommended because GTDB has renamed and moved nodes (with respect 
 This function also remove any nodes in the database (and their paths) with no annotated genome.
 
 ```
-flextaxd -db databases/NCBI_GTDB_merge.db --clean_database --verbose --log NCBI_GTDB_merge_log 
+flextaxd -db databases/NCBI_GTDB_merge.db --clean_database --verbose --log NCBI_GTDB_merge_log (--taxonomy_type NCBI)
 ```
 
-If no genomes were annotated in 2.1 add the parameter "--taxonomy_type NCBI". This will make sure to keep top level nodes (under root) so that a database with Archaea for example can be merged without the need to add an Archaea node under root (clean_database with no annotations will otherwise remove all nodes but root). 
+If no genomes were annotated, in 2.1 or Eukaryotes genomes are present. Add the parameter "--taxonomy_type NCBI". This will make sure to keep top level nodes (under root) so that a database with Archaea for example can be merged without the need to add an Archaea node under root (clean_database with no annotations will otherwise remove all nodes but root). It also clean the tree in a less naive way to keep all extra taxonomic levels in the NCBI taxonomy. 
 
 ## 3 - Merge the NCBI and GTDB FlexTaxD taxonomy databases
 
