@@ -60,7 +60,7 @@ Bacteria;Proteobacteria;Gammaproteobacteria;Francisellales;Francisellaceae;Franc
 ```
 
 ### CanSNPer
-This format is similar to QIIME but only requires one line per new node, the tree can then be annotated with a Genome annotation file (see below) also handle tab separated trees (instead of ";" )
+This format is similar to MPI-style but only requires one line per new node, the tree can then be annotated with a Genome annotation file (see below) also handle tab separated trees (instead of ";" )
 ```
 A
 A;A2
