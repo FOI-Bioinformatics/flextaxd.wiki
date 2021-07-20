@@ -21,7 +21,7 @@ CanSNPer    - CanSNPer
 NCBI        - NCBI
 ```
 
-# Format specification
+# Format specifications
 
 ## TSV - Tab delimeted taxonomy tree (FlexTaxD standard format)
 The tree must contain headers to determine which of the columns contains the parent and header, the rank column is optional
