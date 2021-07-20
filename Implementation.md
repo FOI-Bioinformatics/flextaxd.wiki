@@ -10,9 +10,11 @@ FlexTaxD uses a minimal approach for storing information in the database which m
 The core functionality of FlexTaxD (adding and merging taxonomic databases) does not require any dependencies. However on visualisation and while creating metagenomic classification databases additional requirements needs to be met.
 
 ## Visualisation
+```
 biopython
 matplotlib
 inquirer
+```
 
 ## Modules
 FlexTaxD is implemented to a large extent in modules. In the future a recipe for adding custom taxonomic input modules may be added.
