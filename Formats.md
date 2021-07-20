@@ -10,8 +10,9 @@ FlexTaxD currently supports the following input/output formats, see specificatio
      * CanSNPer
      * SILVA Modification to allow silva taxonomy to be processed without modifications  (Supported from v0.4.1)
 
-### Format selection based on source
+### Selection guide (Format selection based on source)
 ```
+Resource    --taxonomy_type 
 Greengenes  - MPI   (Will be supported  from version 0.4.4)
 GTDB        - MPI   (Renamed from QIIME from version 0.4.3)
 QIIME       - MPI   (Renamed from QIIME from version 0.4.3)
