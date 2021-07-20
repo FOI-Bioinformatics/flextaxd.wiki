@@ -3,24 +3,29 @@
 FlexTaxD currently supports the following input/output formats, see specifications below
 
 ### Input
-* Tab delimeted 
+* Tab delimeted (FlexTaxD default format) 
 * NCBI
-* CanSNPer
-* MPI(-style) 
-     * QIIME supports QIIME and GTDB taxonomy (Genomeid - QIIME/MPI formatted annotation) see GTDB taxonomy format. 
+* MPI(-style) / Greengenes-style taxonomy. All parent levels included (Renamed to MPI from QIIME in version 0.4.3)
+     * MPI supports Greengenes QIIME and GTDB taxonomy see specifications below. 
+     * CanSNPer
      * SILVA Modification to allow silva taxonomy to be processed without modifications  (Supported from v0.4.1)
 
-* Genome2taxid annotation format
+### Format selection based on source
+```
+Greengenes  - MPI   (Will be supported  from version 0.4.4)
+GTDB        - MPI   (Renamed from QIIME from version 0.4.3)
+QIIME       - MPI   (Renamed from QIIME from version 0.4.3)
+SILVA       - SILVA
+CanSNPer    - CanSNPer
+NCBI        - NCBI
+```
 
-### Output formats
-* tab delimited
-* NCBI formatted
-
+# Format specification
 
 ## Tab delimeted taxonomy tree (FlexTaxD standard format)
-The tree must contain headers to determine which of the columns contains the parent and header, the level column is optional
+The tree must contain headers to determine which of the columns contains the parent and header, the rank column is optional
 ```
-<header>parent                          \tchild                                     \tlevel\n
+<header>parent                          \tchild                                     \trank\n
 <node>Francisella tularensis             \tFrancisella tularensis tularensis         \tsubspecies\n
 <node>Francisella tularensis tularensis  \tB.6                                       \tsubsubspecies\n
 <node>Francisella tularensis             \tFrancisella tularensis holarctica         \tsubspecies\n
@@ -31,8 +36,9 @@ The genome annotation file will then contain the genome_id to taxonomy(node) nam
 GCF_00005111.1    \tFrancisella tularensis tularensis
 GCF_00005211.1    \tFrancisella tularensis tularensis
 ```
+## MPI-style
 
-## QIIME
+### GTDB
 FlextaxD allows one additional level of annotation for QIIME formatted files using "x__"  x__subspecies for example se second row below
 If further specifications are required use some other custom format (Tab delimeted or NCBI).
 Observer that the genome is separated from the "tree" by tab
@@ -41,16 +47,30 @@ GCF_00005111.1    \td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Fran
 GCF_00005211.1    \td__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Francisellales;f__Francisellaceae;g__Francisella;s__Francisella tularensis;x__Francisella_tularensis_tularensis
 ```
 
-## NCBI
-See format specifications at NCBI https://www.ncbi.nlm.nih.gov/taxonomy
+### Greengenes (Will be supported from version 0.4.4)
+```
+160827    \tk__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Legionellales;f__Francisellaceae;g__Francisella;
+535071    \tk__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Legionellales;f__Francisellaceae;g__Francisella;s__cantonensis; 
+```
 
-## CanSNPer(1)
+### SILVA
+```
+Bacteria;Proteobacteria;Gammaproteobacteria;Francisellales;Francisellaceae;Francisella;\t26657\tgenus\t132
+```
+
+### CanSNPer
 This format is similar to QIIME but only requires one line per new node, the tree can then be annotated with a Genome annotation file (see below) also handle tab separated trees (instead of ";" )
 ```
 A
 A;A2
 A;A2;A3
 ```
+
+## NCBI
+See format specifications at NCBI https://www.ncbi.nlm.nih.gov/taxonomy
+
+
+* Genome2taxid annotation format
 
 # Genome annotation
 Each GCF or local genome filename annotated directly to their most specified taxonomy node separated by tab
@@ -59,3 +79,8 @@ GCF_000001405.39    \tHomo sapiens
 GCF_000002315.6     \tGallus gallus
 Customgenomename.fasta    \tA3
 ```
+
+# Output formats
+* TAB delimited
+* NCBI formatted
+* MPI-style (Upcoming feature from version 0.4.4)
