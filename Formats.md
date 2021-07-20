@@ -5,17 +5,17 @@ FlexTaxD currently supports the following input/output formats, see specificatio
 ### Input
 * TSV file - tab delimited (FlexTaxD default format) 
 * NCBI
-* MPI(-style) / Greengenes-style taxonomy. All parent levels included (Renamed to MPI from QIIME in version 0.4.3)
-     * MPI supports Greengenes QIIME and GTDB taxonomy see specifications below. 
+* MP - All parent levels included (Renamed to MP from QIIME in version 0.4.3)
+     * MP supports Greengenes QIIME and GTDB taxonomy see specifications below. 
      * CanSNPer
      * SILVA Modification to allow silva taxonomy to be processed without modifications  (Supported from v0.4.1)
 
 ### Selection guide (Format selection based on source)
 ```
 Resource    --taxonomy_type 
-Greengenes  - MPI   (Planned support    from version 0.4.4)
-GTDB        - MPI   (Renamed from QIIME from version 0.4.3)
-QIIME       - MPI   (Renamed from QIIME from version 0.4.3)
+Greengenes  - MP   (Planned support    from version 0.4.4)
+GTDB        - MP   (Renamed from QIIME from version 0.4.3)
+QIIME       - MP   (Renamed from QIIME from version 0.4.3)
 SILVA       - SILVA
 CanSNPer    - CanSNPer
 NCBI        - NCBI
@@ -37,7 +37,11 @@ The genome annotation file will then contain the genome_id to taxonomy(node) nam
 GCF_00005111.1    \tFrancisella tularensis tularensis
 GCF_00005211.1    \tFrancisella tularensis tularensis
 ```
-## MPI-style
+## MP-style
+MP-style - Multiple Parent style or Greengenes-style
+- Full taxonomy for every node (multiple parents)
+- All taxonomy strings are strictly 7 (plus one) level and prefixed
+[(Domain/Kingdom),Phylum,Class,Order,Family,Genus,Xlevel]
 
 ### GTDB
 FlextaxD allows one additional level of annotation for QIIME formatted files using "x__"  x__subspecies for example se second row below
