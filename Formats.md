@@ -3,7 +3,7 @@
 FlexTaxD currently supports the following input/output formats, see specifications below
 
 ### Input
-* TSV file (FlexTaxD default format) 
+* TSV file - tab delimited (FlexTaxD default format) 
 * NCBI
 * MPI(-style) / Greengenes-style taxonomy. All parent levels included (Renamed to MPI from QIIME in version 0.4.3)
      * MPI supports Greengenes QIIME and GTDB taxonomy see specifications below. 
