@@ -13,7 +13,7 @@ FlexTaxD currently supports the following input/output formats, see specificatio
 ### Selection guide (Format selection based on source)
 ```
 Resource    --taxonomy_type 
-Greengenes  - MPI   (Will be supported  from version 0.4.4)
+Greengenes  - MPI   (Planned support    from version 0.4.4)
 GTDB        - MPI   (Renamed from QIIME from version 0.4.3)
 QIIME       - MPI   (Renamed from QIIME from version 0.4.3)
 SILVA       - SILVA
