@@ -3,7 +3,7 @@
 FlexTaxD currently supports the following input/output formats, see specifications below
 
 ### Input
-* Tab delimeted (FlexTaxD default format) 
+* TSV file (FlexTaxD default format) 
 * NCBI
 * MPI(-style) / Greengenes-style taxonomy. All parent levels included (Renamed to MPI from QIIME in version 0.4.3)
      * MPI supports Greengenes QIIME and GTDB taxonomy see specifications below. 
@@ -23,7 +23,7 @@ NCBI        - NCBI
 
 # Format specification
 
-## Tab delimeted taxonomy tree (FlexTaxD standard format)
+## TSV - Tab delimeted taxonomy tree (FlexTaxD standard format)
 The tree must contain headers to determine which of the columns contains the parent and header, the rank column is optional
 ```
 <header>parent                          \tchild                                     \trank\n
@@ -82,6 +82,7 @@ Customgenomename.fasta    \tA3
 ```
 
 # Output formats
-* TAB delimited
-* NCBI formatted
+* TSV - TAB delimited
+* NCBI formatted (first three columns)
+    * Adjusted NCBI format for downstream use (Kraken2, Centrifuge etc) contains additional columns
 * MPI-style (Upcoming feature from version 0.4.4)
