@@ -78,7 +78,7 @@ Archaea    \t|    \tcellular organism    \t|    \tkingdom
 
 
 # Genome2taxid annotation format
-Each GCF or local genome filename annotated directly to their most specified taxonomy node separated by tab
+Each GCF or local genome filename annotated a taxonomy node separated by tab (\t)
 ```
 GCF_000001405.39    \tHomo sapiens
 GCF_000002315.6     \tGallus gallus
