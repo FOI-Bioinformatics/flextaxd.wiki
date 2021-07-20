@@ -70,10 +70,14 @@ A;A2;A3
 ## NCBI
 See format specifications at NCBI https://www.ncbi.nlm.nih.gov/taxonomy
 
+```
+cellular organism    \t|    \troot       \t|    \tno rank
+Bacteria    \t|    \tcellular organism   \t|    \tkingdom
+Archaea    \t|    \tcellular organism    \t|    \tkingdom
+```
 
-* Genome2taxid annotation format
 
-# Genome annotation
+# Genome2taxid annotation format
 Each GCF or local genome filename annotated directly to their most specified taxonomy node separated by tab
 ```
 GCF_000001405.39    \tHomo sapiens
