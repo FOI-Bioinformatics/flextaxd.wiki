@@ -65,6 +65,11 @@ awk '/^>/ {close(F) ; F = substr($1,5,length($1)-1)".fasta"} {print >> F}' GTDB_
 
 Thanks to @HitMonk for the awk commands preparing the 16S datafile for FlexTaxD
 
+# Create genomeid2taxid file
+
+```
+grep ">" GTDB_bac120_arc122_ssu_r95_Species_GTDB.fa | cut -c2- | sed 's/ /      /' > g2id.txt
+```
 
 ## 1.4 Two ways of creating your Kraken2 16S database with FlexTaxD
 
