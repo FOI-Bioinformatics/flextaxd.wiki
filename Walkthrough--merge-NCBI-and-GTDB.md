@@ -54,6 +54,13 @@ cd ../../
 Parks, D.H., Chuvochina, M., Chaumeil, PA. et al. A complete domain-to-species taxonomy for Bacteria and Archaea. Nat Biotechnol 38, 1079–1086 (2020). [GTDB](https://gtdb.ecogenomic.org/)
 
 Download the NCBI taxonomy: (After starting nucl_gb.accession2taxid.gz download, have a coffe break, it is a huge file!)
+
+Thanks to [@lazzarigioele](https://github.com/lazzarigioele) that pointed out that the nucl_gb.accession2taxid.gz is for "records that are **not** WGS or TSA”. To include WGS or TSA sequences please also download nucl_wgs.accession2taxid.gz
+
+| File | Content description |
+|------| -------------------------------|
+|nucl_gb.accession2taxid.gz | TaxID mapping for live nucleotide sequence records that are **not** WGS or TSA|
+|nucl_wgs.accession2taxid.gz | TaxID mapping for live nucleotide sequence records of type WGS or TSA|
 ```
 # Standing in your working directory
 mkdir -p source/ncbi
@@ -66,6 +73,10 @@ unzip taxdmp.zip
 cd ../../ 
 ```
 
+If using both files merge them using the following command
+``` 
+zcat nucl_gb.accession2taxid.gz nucl_wgs.accession2taxid.gz | gzip > complete.accession2taxid.gz
+```
 
 ## 1.4 - Checkpoint
 ​
