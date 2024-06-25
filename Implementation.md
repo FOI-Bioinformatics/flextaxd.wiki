@@ -1,4 +1,4 @@
-FlexTaxD
+# FlexTaxD
 
 ## Overview
 FlexTaxD is an open source taxonomy database maintenance tool implemented in Python, version 3. Taxonomic information is efficiently stored in an SQL database, in which FlexTaxD saves only the minimally required information (no duplicates) to represent the taxonomic relationships. In addition, FlexTaxD allows non-used taxonomy nodes to be removed from the database for downstream efficiency. The core functionality (database maintenance) of FlexTaxD depends only on standard Python libraries, while the downstream options require third-party software. FlexTaxD is implemented in a modular fashion that allows easy integration with future taxonomy formats and classification tools. The source code of FlexTaxD is publicly available as a GitHub repository. The repository has a wiki section complete with an example walk-through, descriptions of source formats, script parameters, and other information.
